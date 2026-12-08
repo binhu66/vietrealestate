@@ -39,8 +39,8 @@ export default function AgentWidget() {
           <div className="px-4 py-4 flex items-center gap-3 border-b border-gray-100">
             <div className="relative">
               <Image
-                src="/images/agent-avatar.jpg"
-                alt="Chuyên viên tư vấn"
+                src="/images/le-minh.jpg"
+                alt="Le Minh"
                 width={52}
                 height={52}
                 className="rounded-full object-cover w-13 h-13 border-2 border-red-100"
@@ -48,7 +48,7 @@ export default function AgentWidget() {
               <span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white" />
             </div>
             <div>
-              <p className="font-semibold text-gray-900 text-sm">Nguyễn Thị Lan</p>
+              <p className="font-semibold text-gray-900 text-sm">Le Minh</p>
               <p className="text-xs text-gray-500">Chuyên viên tư vấn</p>
               <p className="text-xs text-green-600 font-medium">● Đang trực tuyến</p>
             </div>
@@ -106,8 +106,8 @@ export default function AgentWidget() {
         >
           <div className="relative">
             <Image
-              src="/images/agent-avatar.jpg"
-              alt={at.agent}
+              src="/images/le-minh.jpg"
+              alt="Le Minh"
               width={48}
               height={48}
               className="rounded-full object-cover w-12 h-12 border-2 border-red-500"
