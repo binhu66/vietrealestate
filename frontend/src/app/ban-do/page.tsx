@@ -1,7 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 import { Suspense, useMemo, useState, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { properties, formatPrice, categories } from "@/lib/data";
 import type { Property } from "@/lib/data";
 import Link from "next/link";
@@ -11,6 +11,8 @@ import { supabase } from "@/lib/supabase";
 import { dbToProperty, LISTING_SELECT, type DbListing } from "@/lib/listingAdapter";
 import { useLocale } from "@/lib/locale";
 import { getT } from "@/i18n";
+
+import { featuredProjects, projectLabels } from "@/lib/featuredProjects";
 
 const PropertyMap = dynamic(() => import("@/components/map/PropertyMap"), { ssr: false });
 
@@ -35,9 +37,20 @@ function countActiveFilters(f: MapFilters): number {
 }
 
 function MapContent() {
-  const { locale } = useLocale();
+  const { locale, setLocale } = useLocale();
   const t = getT(locale);
   const searchParams = useSearchParams();
+  const router = useRouter();
+  const projectId = searchParams.get("project") ?? undefined;
+  const activeProject = featuredProjects.find(p => p.slug === projectId);
+  const pl = projectLabels[locale];
+  const queryLanguage = searchParams.get("lang");
+  useEffect(() => {
+    if ((queryLanguage === "vi" || queryLanguage === "en" || queryLanguage === "zh") && queryLanguage !== locale) setLocale(queryLanguage);
+  }, [queryLanguage, locale, setLocale]);
+  function selectProject(slug: string) {
+    router.replace(`/ban-do?project=${encodeURIComponent(slug)}&lang=${locale}`, { scroll: false });
+  }
   const focusLat = searchParams.get("lat") ? Number(searchParams.get("lat")) : undefined;
   const focusLng = searchParams.get("lng") ? Number(searchParams.get("lng")) : undefined;
   const focusId  = searchParams.get("id") ?? undefined;
@@ -147,6 +160,18 @@ function MapContent() {
       {/* ── Sidebar ─────────────────────────────────────────────────────── */}
       <div className="w-80 shrink-0 bg-white border-r border-gray-200 flex flex-col overflow-hidden hidden md:flex">
 
+        <section className="border-b border-gray-200 p-3" aria-label={pl.title}>
+          <h2 className="text-sm font-bold text-gray-900 mb-2">{pl.title}</h2>
+          <div className="max-h-52 overflow-y-auto space-y-1">
+            {featuredProjects.map(project => (
+              <button key={project.slug} onClick={() => selectProject(project.slug)} aria-pressed={project.slug === projectId}
+                className={`w-full flex gap-2 p-2 rounded-xl text-left border ${project.slug === projectId ? "border-red-500 bg-red-50" : "border-transparent hover:bg-gray-50"}`}>
+                <img src={project.image} alt="" className="w-14 h-12 object-cover rounded-lg shrink-0" />
+                <span className="min-w-0"><span className="block text-xs font-bold text-gray-900">{project.name}</span><span className="block text-[10px] text-gray-500">{project.region}</span></span>
+              </button>
+            ))}
+          </div>
+        </section>
         {/* Tabs */}
         <div className="flex border-b border-gray-100">
           {TABS.map(t => (
@@ -280,12 +305,21 @@ function MapContent() {
       </div>
 
       {/* ── Map ─────────────────────────────────────────────────────────── */}
-      <div className="flex-1 relative">
+      <div className="flex-1 relative min-w-0">
+        <div className="absolute top-3 left-3 right-16 z-[1000] md:hidden">
+          <label htmlFor="map-project-select" className="sr-only">{pl.title}</label>
+          <select id="map-project-select" value={projectId ?? ""} onChange={e => { if(e.target.value) selectProject(e.target.value); }} className="w-full rounded-xl border border-gray-200 bg-white p-2 text-xs shadow-md">
+            <option value="">{pl.title}</option>
+            {featuredProjects.map(project => <option key={project.slug} value={project.slug}>{project.name}</option>)}
+          </select>
+        </div>
         <PropertyMap
           properties={mapFiltered}
-          focusLat={focusLat}
-          focusLng={focusLng}
+          focusLat={activeProject?.latitude ?? focusLat}
+          focusLng={activeProject?.longitude ?? focusLng}
           focusId={focusId}
+          focusProjectId={projectId}
+          onProjectSelect={selectProject}
           onPolygonFilter={setPolygonIds}
         />
       </div>
