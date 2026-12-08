@@ -7,6 +7,9 @@ import Link from "next/link";
 import { MapPin, X, Plus, Minus, Locate, Layers, Check } from "lucide-react";
 import { HandTap } from "@phosphor-icons/react";
 
+import { featuredProjects, projectLabels, type FeaturedProject } from "@/lib/featuredProjects";
+import { useLocale } from "@/lib/locale";
+
 // ── Marker HTML helpers — yhouse-style ────────────────────────────────────────
 // White pill, accent color top bar, black price text, drop shadow, caret pointer
 function pricePillHtml(price: string, accentColor: string, isVip: boolean, txType: "ban" | "thue") {
@@ -138,10 +141,17 @@ interface Props {
   focusLat?: number;
   focusLng?: number;
   focusId?: string;
+  focusProjectId?: string;
+  onProjectSelect?: (slug: string) => void;
   onPolygonFilter?: (ids: string[] | null) => void;
 }
 
-export default function PropertyMap({ properties, focusLat, focusLng, focusId, onPolygonFilter }: Props) {
+export default function PropertyMap({ properties, focusLat, focusLng, focusId, focusProjectId, onProjectSelect, onPolygonFilter }: Props) {
+  const projectSelectRef = useRef(onProjectSelect);
+  projectSelectRef.current = onProjectSelect;
+  const { locale } = useLocale();
+  const pl = projectLabels[locale];
+  const [selectedProject, setSelectedProject] = useState<FeaturedProject | null>(null);
   const mapRef        = useRef<HTMLDivElement>(null);
   const mapInstance   = useRef<any>(null);
   const clusterRef    = useRef<any>(null);   // markerClusterGroup
@@ -277,7 +287,7 @@ export default function PropertyMap({ properties, focusLat, focusLng, focusId, o
         iconAnchor: [0, 0],
       });
       const m = L.marker([prop.lat, prop.lng], { icon });
-      m.on("click", () => setSelected(prop));
+      m.on("click", () => { setSelectedProject(null); setSelected(prop); });
       clusterRef.current.addLayer(m);
     });
     if (focusId) {
@@ -285,6 +295,25 @@ export default function PropertyMap({ properties, focusLat, focusLng, focusId, o
       if (fp) setSelected(fp);
     }
   }
+
+  // Project references are a separate layer, never fabricated sale listings.
+  useEffect(() => {
+    const L = LeafletRef.current, map = mapInstance.current;
+    if (!mapReady || !L || !map) return;
+    const layer = L.layerGroup().addTo(map);
+    featuredProjects.forEach(project => {
+      const element = document.createElement("button");
+      element.type = "button";
+      element.textContent = project.name;
+      element.style.cssText = "background:#092833;color:white;border:2px solid #d6b77d;border-radius:20px;padding:7px 12px;white-space:nowrap;font-size:12px;font-weight:700;box-shadow:0 2px 10px #0003;cursor:pointer";
+      const icon = L.divIcon({ html: element, className: "", iconSize: undefined, iconAnchor: [0, 0] });
+      const marker = L.marker([project.latitude, project.longitude], { icon, title: project.name, zIndexOffset: project.slug === focusProjectId ? 1200 : 900 }).addTo(layer);
+      marker.on("click", () => { setSelected(null); setSelectedProject(project); map.setView([project.latitude, project.longitude], 17); projectSelectRef.current?.(project.slug); });
+    });
+    const project = featuredProjects.find(p => p.slug === focusProjectId);
+    if (project) { setSelected(null); setSelectedProject(project); map.setView([project.latitude, project.longitude], 17); }
+    return () => { layer.remove(); };
+  }, [mapReady, focusProjectId]);
 
   // ── Change tile style (re-runs when token arrives or style changes) ────────
   useEffect(() => {
@@ -573,6 +602,21 @@ export default function PropertyMap({ properties, focusLat, focusLng, focusId, o
           <Layers className="w-4 h-4" />
         </button>
       </div>
+
+      {selectedProject && (
+        <section aria-label={selectedProject.name} className="absolute bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-80 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden z-[1000]">
+          <button aria-label="Close project" onClick={() => setSelectedProject(null)} className="absolute top-2 right-2 w-7 h-7 bg-white rounded-full flex items-center justify-center z-10 shadow"><X className="w-4 h-4" /></button>
+          <img src={selectedProject.image} alt={selectedProject.name} className="w-full h-28 md:h-36 object-cover" />
+          <div className="p-3">
+            <p className="text-[10px] text-amber-700 font-semibold">{pl.category} · {selectedProject.region}</p>
+            <h2 className="font-bold text-gray-900 text-lg">{selectedProject.name}</h2>
+            <p className="text-xs text-gray-600 mt-1">{selectedProject.summary[locale]}</p>
+            <p className="text-[10px] text-gray-500 mt-2">{pl.location} · {selectedProject.latitude}, {selectedProject.longitude}</p>
+            <p className="text-xs text-gray-500 my-2">{pl.availability}</p>
+            <a href={`https://leminh.binhorizon.com/${selectedProject.slug}.html?lang=${locale}`} className="block text-center bg-red-600 text-white text-sm font-semibold py-2 rounded-xl">{pl.details} →</a>
+          </div>
+        </section>
+      )}
 
       {/* ── Selected property card ───────────────────────────────────────── */}
       {selected && (
