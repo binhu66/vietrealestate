@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import LocaleProvider from "@/components/layout/LocaleProvider";
 import Header from "@/components/layout/Header";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteJsonLd />
       </head>
       <body className="min-h-full flex flex-col bg-gray-50">
+        <Script src="https://leminh.binhorizon.com/traffic-tracker.js" strategy="afterInteractive" data-collector="https://leminh.binhorizon.com/__analytics/collect" />
         <LocaleProvider>
           <SavedProvider>
             <Header />
