@@ -26,11 +26,12 @@ const db={
 };
 const server=http.createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
-  if(!localHost.has(req.headers.host)||req.headers['sec-fetch-site']==='cross-site'){res.writeHead(403);res.end('Local access only');return}
+  if(!localHost.has(req.headers.host)){res.writeHead(403);res.end('Local access only');return}
   if(req.method!=='GET'){res.writeHead(405);res.end('Read-only console');return}
   const url=new URL(req.url,'http://127.0.0.1:'+port);
   try{
     if(url.pathname==='/__analytics/report'){
+      if(req.headers['sec-fetch-site']==='cross-site'){res.writeHead(403);res.end('Local access only');return}
       const response=await queryReport(url.searchParams,db);res.writeHead(response.status,{'Content-Type':'application/json; charset=utf-8'});res.end(await response.text());return;
     }
     const file=assets.get(url.pathname);if(!file){res.writeHead(404);res.end('Not found');return}
