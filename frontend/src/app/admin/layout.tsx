@@ -80,6 +80,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: "/admin/bat-dong-san", icon: <Building2 className="w-5 h-5" />, label: t.admin.properties },
     { href: "/admin/nguoi-dung", icon: <Users className="w-5 h-5" />, label: t.admin.users },
     { href: "/admin/tin-tuc", icon: <Newspaper className="w-5 h-5" />, label: "Tin tức" },
+    { href: "/admin/traffic", icon: <LayoutDashboard className="w-5 h-5" />, label: locale === "zh" ? "访问统计" : locale === "en" ? "Traffic analytics" : "Thống kê truy cập" },
   ];
 
   async function handleLogout() {
