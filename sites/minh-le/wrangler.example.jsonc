@@ -1,0 +1,25 @@
+{
+  "name": "your-personal-site-worker",
+  "account_id": "YOUR_CLOUDFLARE_ACCOUNT_ID",
+  "compatibility_date": "2026-10-26",
+  "main": "worker.mjs",
+  "workers_dev": true,
+  "routes": [{"pattern": "your-site.example.com", "custom_domain": true}],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "binhorizon-traffic",
+    "database_id": "YOUR_D1_DATABASE_ID"
+  }],
+  "vars": {
+    "SUPABASE_URL": "https://YOUR_PROJECT.supabase.co",
+    "SUPABASE_ANON_KEY": "YOUR_PUBLIC_PUBLISHABLE_KEY",
+    "ADMIN_EMAILS": "owner@example.com"
+  }
+}
