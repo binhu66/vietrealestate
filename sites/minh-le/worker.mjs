@@ -3,6 +3,12 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{1
 const BOT = /bot\b|crawler|spider|headless|facebookexternalhit|preview|slurp|bingpreview|curl\/|wget\//i;
 const clean = (s,n=120) => typeof s==='string' ? s.replace(/[\u0000-\u001f\u007f]/g,'').slice(0,n) : '';
 function hostOf(s){try{return new URL(s).hostname.toLowerCase()}catch{return ''}}
+export function geoPoint(cf={}) {
+  const lat=cf.latitude==null||cf.latitude===''?NaN:Number(cf.latitude);
+  const lng=cf.longitude==null||cf.longitude===''?NaN:Number(cf.longitude);
+  const valid=Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180;
+  return {region:clean(cf.region),latitude:valid?lat:null,longitude:valid?lng:null,geo_source:valid?'cloudflare_ip':'unknown'};
+}
 export function attribution(a){
   const ref=hostOf(a.referrer), utm=clean(a.utm_source).toLowerCase();
   const channel=s=>/^(facebook|fb|meta)$/.test(s)?'Facebook':/^(google|bing|zalo|instagram|tiktok|youtube)$/.test(s)?s[0].toUpperCase()+s.slice(1):s;
@@ -34,15 +40,18 @@ export function rangeFor(params,now=new Date()){
 }
 async function report(request,env){
   if(!await authorized(request,env))return json({error:'请使用网站管理员账号登录。'},401);
-  const p=new URL(request.url).searchParams,range=rangeFor(p),host=p.get('host')||'',source=clean(p.get('source')||'');
+  return queryReport(new URL(request.url).searchParams,env.DB);
+}
+export async function queryReport(p,db){
+  const range=rangeFor(p),host=p.get('host')||'',source=clean(p.get('source')||'');
   if(host&&!HOSTS.has(host))return json({error:'无效网站'},400);
   const args=[range.start,range.end],conditions=['occurred_at >= ?','occurred_at < ?'];
   if(host){conditions.push('host = ?');args.push(host)}
   if(source){conditions.push('source = ?');args.push(source)}
   const base=conditions.join(' AND '), where=base+' AND is_bot = 0 AND is_test = 0';
-  const q=(sql,values=args)=>env.DB.prepare(sql).bind(...values);
+  const q=(sql,values=args)=>db.prepare(sql).bind(...values);
   const offset=Math.min(100000,Math.max(0,Number(p.get('offset'))||0));
-  const results=await env.DB.batch([
+  const results=await db.batch([
     q(`SELECT COUNT(*) pv,COUNT(DISTINCT visitor_id) visitors,COUNT(DISTINCT ip) ips,COUNT(DISTINCT session_id) sessions,SUM(country='VN') vietnam_pv FROM traffic_events WHERE ${where}`),
     q(`SELECT source label,COUNT(*) count,COUNT(DISTINCT session_id) sessions FROM traffic_events WHERE ${where} GROUP BY source ORDER BY count DESC`),
     q(`SELECT country label,COUNT(*) count FROM traffic_events WHERE ${where} GROUP BY country ORDER BY count DESC`),
@@ -51,9 +60,9 @@ async function report(request,env){
     q(`SELECT host,path,COUNT(*) count FROM traffic_events WHERE ${where} GROUP BY host,path ORDER BY count DESC LIMIT 20`),
     q(`SELECT host,utm_source,utm_medium,utm_campaign,COUNT(*) count FROM traffic_events WHERE ${where} AND utm_source<>'' GROUP BY host,utm_source,utm_medium,utm_campaign ORDER BY count DESC LIMIT 30`),
     q(`SELECT source_basis label,COUNT(*) count FROM traffic_events WHERE ${where} GROUP BY source_basis ORDER BY count DESC`),
-    q(`SELECT occurred_at,host,path,ip,country,city,source,source_basis,referrer_host,utm_source,utm_medium,utm_campaign FROM traffic_events WHERE ${where} ORDER BY occurred_at DESC,event_id DESC LIMIT 50 OFFSET ?`,[...args,offset]),
+    q(`SELECT occurred_at,host,path,ip,country,city,COALESCE(NULLIF(region,''),(SELECT g.region FROM traffic_events g WHERE g.ip=traffic_events.ip AND g.latitude IS NOT NULL ORDER BY g.occurred_at DESC LIMIT 1),'') region,COALESCE(latitude,(SELECT g.latitude FROM traffic_events g WHERE g.ip=traffic_events.ip AND g.latitude IS NOT NULL ORDER BY g.occurred_at DESC LIMIT 1)) latitude,COALESCE(longitude,(SELECT g.longitude FROM traffic_events g WHERE g.ip=traffic_events.ip AND g.latitude IS NOT NULL ORDER BY g.occurred_at DESC LIMIT 1)) longitude,CASE WHEN latitude IS NOT NULL THEN geo_source ELSE 'cloudflare_ip_latest' END geo_source,COALESCE(CASE WHEN latitude IS NOT NULL THEN occurred_at END,(SELECT g.occurred_at FROM traffic_events g WHERE g.ip=traffic_events.ip AND g.latitude IS NOT NULL ORDER BY g.occurred_at DESC LIMIT 1)) geo_observed_at,source,source_basis,referrer_host,utm_source,utm_medium,utm_campaign FROM traffic_events WHERE ${where} ORDER BY occurred_at DESC,event_id DESC LIMIT 50 OFFSET ?`,[...args,offset]),
     q(`SELECT COUNT(*) total,SUM(is_bot) bots,SUM(is_test) tests FROM traffic_events WHERE ${base}`),
-    env.DB.prepare('SELECT host,enabled_at FROM traffic_sites ORDER BY host')
+    db.prepare('SELECT host,enabled_at FROM traffic_sites ORDER BY host')
   ]);
   if(results.some(r=>!r.success))throw Error('Database query failed');
   return json({range,host,source,timezone:'Asia/Ho_Chi_Minh',summary:results[0].results[0],sources:results[1].results,countries:results[2].results,cities:results[3].results,trend:results[4].results,pages:results[5].results,campaigns:results[6].results,bases:results[7].results,events:results[8].results,excluded:results[9].results[0],sites:results[10].results,offset,limit:50});
@@ -75,7 +84,8 @@ async function collect(request,env){
   if(recent.n>=120)return json({error:'Rate limited'},429,headers);
   const attr=attribution(a),ua=clean(request.headers.get('User-Agent'),250),cf=request.cf||{};
   const bot=BOT.test(ua)||cf.botManagement?.verifiedBot===true||a.automation===true;
-  await env.DB.prepare(`INSERT OR IGNORE INTO traffic_events(event_id,host,path,visitor_id,session_id,ip,country,city,source,source_basis,referrer_host,utm_source,utm_medium,utm_campaign,utm_content,utm_term,is_bot,is_test,user_agent) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(a.event_id,new URL(origin).hostname,clean(a.path,512),a.visitor_id,a.session_id,ip,clean(cf.country)||'未知',clean(cf.city)||'城市未知',attr.source,attr.basis,attr.ref,...['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].map(k=>clean(a[k])),bot?1:0,a.test===true?1:0,ua).run();
+  const point=geoPoint(cf);
+  await env.DB.prepare(`INSERT OR IGNORE INTO traffic_events(event_id,host,path,visitor_id,session_id,ip,country,city,source,source_basis,referrer_host,utm_source,utm_medium,utm_campaign,utm_content,utm_term,is_bot,is_test,user_agent,region,latitude,longitude,geo_source) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(a.event_id,new URL(origin).hostname,clean(a.path,512),a.visitor_id,a.session_id,ip,clean(cf.country)||'未知',clean(cf.city)||'城市未知',attr.source,attr.basis,attr.ref,...['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].map(k=>clean(a[k])),bot?1:0,a.test===true?1:0,ua,point.region,point.latitude,point.longitude,point.geo_source).run();
   return new Response(null,{status:204,headers});
 }
 export default {async fetch(request,env){

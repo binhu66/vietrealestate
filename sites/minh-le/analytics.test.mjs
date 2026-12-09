@@ -2,7 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import worker,{attribution,rangeFor} from './worker.mjs';
+import worker,{attribution,rangeFor,geoPoint} from './worker.mjs';
+test('geolocation accepts only valid provider coordinates and preserves missing values',()=>{
+  assert.deepEqual(geoPoint({region:'Ontario',latitude:'43.65',longitude:'-79.38'}),{region:'Ontario',latitude:43.65,longitude:-79.38,geo_source:'cloudflare_ip'});
+  assert.equal(geoPoint({}).latitude,null);
+  assert.equal(geoPoint({latitude:'',longitude:''}).latitude,null);
+  assert.equal(geoPoint({latitude:91,longitude:0}).latitude,null);
+  assert.equal(geoPoint({latitude:'0',longitude:'0'}).latitude,0);
+});
 test('referrer matching never mistakes lookalike domains for Facebook',()=>{
   assert.equal(attribution({referrer:'https://l.facebook.com/l.php?secret=value'}).source,'Facebook');
   assert.equal(attribution({referrer:'https://facebook.com.attacker.example/'}).source,'facebook.com.attacker.example');
