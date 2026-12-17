@@ -1,0 +1,269 @@
+[
+  {
+    "slug": "charmora-city",
+    "name": "Charmora City",
+    "region": "NHA TRANG · KHÁNH HÒA",
+    "city": "nha-trang",
+    "address": "Nam Nha Trang, Khánh Hòa, Việt Nam",
+    "latitude": 12.2040256,
+    "longitude": 109.1789473,
+    "image": "project-assets/view-ba-mat-song-vi-tri-charmora-city.jpg",
+    "type": {
+      "vi": "Căn hộ · Nhà phố · Biệt thự",
+      "en": "Apartments · Townhouses · Villas",
+      "zh": "公寓 · 联排住宅 · 别墅",
+      "ru": "Квартиры · Таунхаусы · Виллы",
+      "ko": "아파트 · 타운하우스 · 빌라"
+    },
+    "summary": {
+      "vi": "Đô thị ven sông tại phía nam Nha Trang. Khám phá các phân khu và sản phẩm.",
+      "en": "A riverside development in southern Nha Trang. Explore its districts and property types.",
+      "zh": "芽庄南部滨水综合社区，了解各分区及住宅产品。",
+      "ru": "Прибрежный речной район на юге Нячанга. Изучите кварталы и типы жилья.",
+      "ko": "나트랑 남부 강변 개발지의 구역과 주거 유형을 살펴보세요."
+    },
+    "sources": [
+      {
+        "label": "MK Luxury — project information",
+        "url": "https://mkluxury.vn/charmora-city/"
+      },
+      {
+        "label": "Google Maps — project reference pin",
+        "url": "https://www.google.com/maps/search/Charmora+City+Nha+Trang"
+      }
+    ],
+    "checked_on": "2026-12-08",
+    "coordinate_kind": "public_project_reference",
+    "availability": "unconfirmed"
+  },
+  {
+    "slug": "libera-nha-trang",
+    "name": "Libera Nha Trang",
+    "region": "BÃI TIÊN · NHA TRANG",
+    "city": "nha-trang",
+    "address": "Bãi Tiên, đường Phạm Văn Đồng, Nha Trang, Khánh Hòa, Việt Nam",
+    "latitude": 12.299889,
+    "longitude": 109.236246,
+    "image": "project-assets/libera-nha-trang.png",
+    "type": {
+      "vi": "Căn hộ nghỉ dưỡng · Flex Home",
+      "en": "Resort apartments · Flex Home",
+      "zh": "度假公寓 · Flex Home",
+      "ru": "Курортные апартаменты · Flex Home",
+      "ko": "리조트 아파트 · Flex Home"
+    },
+    "summary": {
+      "vi": "Tổ hợp ven biển Bãi Tiên với căn hộ Flex Home, biệt thự và tiện ích nghỉ dưỡng. Vị trí phía bắc Nha Trang.",
+      "en": "A Bai Tien coastal development with Flex Home apartments, villas and resort amenities in northern Nha Trang.",
+      "zh": "位于芽庄北部 Bãi Tiên 海岸，包含 Flex Home 公寓、别墅及度假配套。",
+      "ru": "Прибрежный комплекс Байтьен на севере Нячанга: апартаменты Flex Home, виллы и курортная инфраструктура.",
+      "ko": "나트랑 북부 바이띠엔 해안의 Flex Home 아파트, 빌라 및 리조트 편의시설을 갖춘 복합단지."
+    },
+    "sources": [
+      {
+        "label": "Libera — developer project website / image",
+        "url": "https://liberanhatrang.vn/"
+      },
+      {
+        "label": "Libera — project address and map",
+        "url": "https://liberanhatrang.vn/mat-bang-tien-ich"
+      },
+      {
+        "label": "Facebook — public project presentation by Minh Cận Bds",
+        "url": "https://www.facebook.com/photo/?fbid=2802975313397782&set=pcb.2802975660064414"
+      },
+      {
+        "label": "Developer map reference",
+        "url": "https://maps.app.goo.gl/a2uy3zBwfhDpJ9Nv9"
+      }
+    ],
+    "checked_on": "2026-12-08",
+    "coordinate_kind": "public_project_reference",
+    "availability": "unconfirmed"
+  },
+  {
+    "slug": "la-tien-villa",
+    "name": "La Tiên Villa",
+    "parent_project": "libera-nha-trang",
+    "region": "LIBERA · BẮC NHA TRANG",
+    "city": "nha-trang",
+    "address": "La Tiên Villa, Libera Nha Trang, Bãi Tiên, Phạm Văn Đồng, Bắc Nha Trang, Khánh Hòa, Việt Nam",
+    "latitude": 12.3003217,
+    "longitude": 109.2363983,
+    "coordinate_kind": "public_project_reference",
+    "image": "project-assets/la-tien-villa.png",
+    "availability": "unconfirmed",
+    "checked_on": "2026-12-08",
+    "type": {
+      "vi": "Biệt thự · Phân khu Libera",
+      "en": "Villas · Libera neighbourhood",
+      "zh": "别墅组团 · 隶属 Libera",
+      "ru": "Виллы · Квартал Libera",
+      "ko": "빌라 · Libera 내 구역"
+    },
+    "summary": {
+      "vi": "Phân khu biệt thự tại Libera Nha Trang, khu vực Bãi Tiên phía bắc thành phố. Sản phẩm thấp tầng, tách biệt với các tháp căn hộ Flex Home.",
+      "en": "A villa neighbourhood within Libera Nha Trang at Bai Tien, north of the city. Low-rise homes, distinct from the Flex Home apartment towers.",
+      "zh": "位于芽庄北部 Bãi Tiên 的 Libera 别墅组团，属于低层别墅产品，与 Flex Home 公寓楼分开介绍。",
+      "ru": "Квартал вилл в Libera Nha Trang у Байтьен на севере города. Малоэтажные дома, отдельно от башен Flex Home.",
+      "ko": "나트랑 북부 바이띠엔의 Libera 내 빌라 구역으로 Flex Home 아파트 타워와 구분되는 저층 주택입니다."
+    },
+    "sources": [
+      {
+        "label": "KDI Holdings — developer announcement, 18 Sep 2025 / presentation imagery",
+        "url": "https://kdigroup.com.vn/en/la-tien-villa-cam-ket-phap-ly-minh-bach/"
+      },
+      {
+        "label": "Facebook — Yến Nha Trang, individual villa presentation",
+        "url": "https://www.facebook.com/reel/1587109366168302"
+      },
+      {
+        "label": "Libera — developer project website",
+        "url": "https://liberanhatrang.vn/"
+      },
+      {
+        "label": "LaTienVillas.com — sales presentation, undated terms require confirmation",
+        "url": "https://latienvillas.com/"
+      },
+      {
+        "label": "Google Maps — La Tiên Villa Nha Trang",
+        "url": "https://www.google.com/maps/search/La+Tien+Villa+Nha+Trang"
+      }
+    ],
+    "details": [
+      {
+        "title": {
+          "vi": "Quy mô & bên phát triển",
+          "en": "Scale & development team",
+          "zh": "规模与开发团队",
+          "ru": "Масштаб и девелоперы",
+          "ko": "규모 및 개발팀"
+        },
+        "text": {
+          "vi": "Theo công bố KDI ngày 18/09/2025: cùng Masterise Homes phát triển; 668 biệt thự, 6 loại sản phẩm và 8 mặt bằng tiêu chuẩn trong quần thể Libera 44 ha. Đây là quy mô giới thiệu, không phải số căn còn bán.",
+          "en": "KDI’s 18 September 2025 announcement names Masterise Homes as co-developer and describes 668 villas, six product types and eight standard layouts within the 44-hectare Libera complex. These are announced totals, not available inventory.",
+          "zh": "据 KDI 2025年9月18日公告：与 Masterise Homes 共同开发，介绍668套别墅、6类产品、8种标准布局，位于44公顷 Libera 综合体内。上述为公布的项目规模，不是在售余量。",
+          "ru": "KDI в сообщении от 18.09.2025 называет Masterise Homes со-девелопером: 668 вилл, 6 типов и 8 планировок в комплексе Libera площадью 44 га. Это заявленный масштаб, не остаток продаж.",
+          "ko": "KDI의 2025년 9월 18일 발표는 Masterise Homes 공동 개발, Libera 44ha 내 빌라 668채, 6개 유형과 8개 표준 평면을 소개합니다. 판매 잔여 수량이 아닙니다."
+        }
+      },
+      {
+        "title": {
+          "vi": "Sản phẩm & mẫu căn từ Facebook",
+          "en": "Homes & a Facebook example",
+          "zh": "产品与 Facebook 房源样本",
+          "ru": "Типы домов и пример Facebook",
+          "ko": "주택 유형 및 Facebook 사례"
+        },
+        "text": {
+          "vi": "Trang bán hàng giới thiệu biệt thự đơn lập và song lập. Reel của Yến Nha Trang nêu một căn khoảng 154 m², ba tầng, có nội thất. Bài không xác định rõ loại diện tích; chỉ là mẫu một căn, chưa xác nhận đang bán hay tiêu chuẩn chung.",
+          "en": "The sales site describes detached and semi-detached villas. Yến Nha Trang’s reel presents one approximately 154 m², three-storey furnished home. The area basis is unspecified; this is one example, not confirmed availability or a project-wide specification.",
+          "zh": "销售介绍列有独栋及双拼别墅。Yến Nha Trang 的视频介绍一套约154㎡、三层、带内饰的产品，但未明确面积口径；仅作单套样本，不代表仍在售或全项目统一交付标准。",
+          "ru": "Сайт продаж описывает отдельные и парные виллы. В ролике Yến Nha Trang показан пример: около 154 м², три этажа, мебель. Тип площади не уточнён; наличие и единый стандарт проекта не подтверждены.",
+          "ko": "판매 자료에는 단독·듀플렉스 빌라가 소개됩니다. Yến Nha Trang 영상은 약 154m², 3층, 가구 포함 주택 한 채를 소개하나 면적 기준은 명확하지 않습니다. 전체 사양이나 현재 매물을 뜻하지 않습니다."
+        }
+      },
+      {
+        "title": {
+          "vi": "Tiện ích & kết nối",
+          "en": "Amenities & connections",
+          "zh": "配套与区位",
+          "ru": "Инфраструктура и расположение",
+          "ko": "편의시설 및 입지"
+        },
+        "text": {
+          "vi": "Trang bán hàng giới thiệu Nhà hát Đó, Libera Beach Club, bãi biển, khu mua sắm, hồ bơi và không gian thể thao. Cần kiểm tra quyền sử dụng, phí và hạng mục đã vận hành cho từng căn.",
+          "en": "Sales materials describe Đó Theatre, Libera Beach Club, beach access, retail, pools and sports spaces. Confirm each home’s access rights, fees and which facilities are operating.",
+          "zh": "销售资料介绍 Đó 剧院、Libera Beach Club、海滩、商业、泳池及运动空间。具体物业可使用哪些设施、费用及运营状态，需按房号核实。",
+          "ru": "Материалы продаж упоминают театр Đó, Libera Beach Club, пляж, магазины, бассейны и спорт. Права доступа, платежи и работу объектов нужно уточнять по вилле.",
+          "ko": "판매 자료는 Đó 극장, Libera Beach Club, 해변, 상업시설, 수영장과 운동공간을 소개합니다. 호실별 이용권, 비용과 운영 여부를 확인해야 합니다."
+        }
+      },
+      {
+        "title": {
+          "vi": "Giá & lịch thanh toán",
+          "en": "Prices & payment terms",
+          "zh": "价格与付款条件",
+          "ru": "Цена и оплата",
+          "ko": "가격 및 납부 조건"
+        },
+        "text": {
+          "vi": "Một quảng cáo mạng xã hội ghi “12 tỷ 620”, tương đương 12,62 tỷ VND. Chưa xác minh ngày đăng, mã căn, thuế, nội thất hay điều kiện chiết khấu; không phải báo giá đang hiệu lực. Yêu cầu bảng chào mới theo mã căn.",
+          "en": "A social-media advert displays “12 tỷ 620”, or VND 12.62 billion. Post date, unit ID, taxes, inclusions and discount conditions are unverified. It is not a current quote; request a dated offer for a specific villa.",
+          "zh": "一则社交媒体广告标示的“12 tỷ 620”即126.2亿越南盾。发帖日期、房号、税费、内饰及折扣条件尚未核实，不作为当前有效报价；需索取带日期和房号的新报价。",
+          "ru": "В рекламе социальной сети указано 12,62 млрд VND. Дата, номер виллы, налоги, комплектация и условия скидки не проверены. Это не действующее предложение; нужен актуальный расчёт по вилле.",
+          "ko": "소셜 미디어 광고는 126억 2천만 VND를 표시합니다. 게시일, 호실, 세금, 포함 사항과 할인 조건은 미확인입니다. 현재 견적이 아니며 특정 빌라의 최신 서면 견적이 필요합니다."
+        }
+      },
+      {
+        "title": {
+          "vi": "Pháp lý & tiến độ cần xác nhận",
+          "en": "Documents & progress to confirm",
+          "zh": "法律资料与进度核实",
+          "ru": "Документы и ход работ",
+          "ko": "법률 자료 및 진행 확인"
+        },
+        "text": {
+          "vi": "KDI công bố đã có hồ sơ đất, quy hoạch 1/500, giấy phép xây dựng và nghiệm thu hạ tầng. Đây là tuyên bố của bên phát triển, chưa kiểm tra bản gốc. Lịch bàn giao 2026 trên trang bán hàng chưa được xác nhận hiện trạng; cần hồ sơ và tiến độ của đúng căn.",
+          "en": "KDI states that land documents, 1:500 planning, construction permits and infrastructure acceptance are in place. This is the developer’s claim; originals were not checked. A sales page’s 2026 handover schedule is not verified current progress. Request villa-specific documents and updates.",
+          "zh": "KDI 声称已有土地、1:500规划、建设许可及基础设施验收资料，尚未核对原件。销售页所列2026年交付计划不等于已完成交付；需索取对应别墅的合同、土地用途与期限、转让条件及最新进度。",
+          "ru": "KDI заявляет о земельных документах, плане 1:500, разрешениях и приёмке инфраструктуры; оригиналы не проверены. Указанная сайтом сдача в 2026 году не подтверждает текущую готовность. Запросите документы и отчёт по конкретной вилле.",
+          "ko": "KDI는 토지 문서, 1:500 계획, 건축허가와 기반시설 검수를 갖췄다고 발표했으나 원본은 확인하지 않았습니다. 판매 페이지의 2026년 인도 일정은 현재 완공 확인이 아닙니다. 해당 빌라별 문서와 진행 자료가 필요합니다."
+        }
+      }
+    ],
+    "gallery": [
+      {
+        "file": "project-assets/la-tien-villa-sales-gallery.png",
+        "caption": {
+          "vi": "Khu trưng bày sa bàn — ảnh KDI",
+          "en": "Sales model gallery — KDI photo",
+          "zh": "销售沙盘展示区——KDI 来源照片",
+          "ru": "Выставочный макет — фото KDI",
+          "ko": "분양 모형 전시공간 — KDI 사진"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "the-arena-cam-ranh",
+    "name": "The Arena Cam Ranh",
+    "region": "BÃI DÀI · CAM RANH",
+    "city": "cam-ranh",
+    "address": "Lô TT13, D14d, TT9b, Nguyễn Tất Thành, Bắc Cam Ranh, Khánh Hòa, Việt Nam",
+    "latitude": 12.0259927,
+    "longitude": 109.2144908,
+    "image": "project-assets/the-arena-cam-ranh.jpg",
+    "type": {
+      "vi": "Condotel · Khu nghỉ dưỡng biển",
+      "en": "Condotel · Beach resort",
+      "zh": "酒店式度假公寓 · 海滨度假区",
+      "ru": "Кондотель · Морской курорт",
+      "ko": "콘도텔 · 해변 리조트"
+    },
+    "summary": {
+      "vi": "Tổ hợp condotel tại Bãi Dài, Cam Ranh, gần sân bay quốc tế Cam Ranh. Đây là thị trường riêng, không nằm trong trung tâm Nha Trang.",
+      "en": "A condotel complex on Bai Dai beach near Cam Ranh International Airport. Cam Ranh is a separate market from central Nha Trang.",
+      "zh": "位于金兰 Bãi Dài 长滩、靠近金兰国际机场的 condotel 综合体；与芽庄市中心属于不同区域。",
+      "ru": "Комплекс кондотелей на пляже Байзай у аэропорта Камрань, отдельно от центра Нячанга.",
+      "ko": "깜라인 국제공항 인근 바이자이 해변의 콘도텔 단지로 나트랑 중심부와는 다른 지역입니다."
+    },
+    "sources": [
+      {
+        "label": "Facebook — The Arena official page",
+        "url": "https://www.facebook.com/arenacamranh.official"
+      },
+      {
+        "label": "The Arena — independent resale information / project image",
+        "url": "https://thearenacamranh.com/"
+      },
+      {
+        "label": "Google Maps — The Arena Cam Ranh",
+        "url": "https://www.google.com/maps/search/The+Arena+Cam+Ranh"
+      }
+    ],
+    "checked_on": "2026-12-08",
+    "coordinate_kind": "public_project_reference",
+    "availability": "unconfirmed"
+  }
+]
