@@ -5,6 +5,7 @@ import { Calendar, User, ChevronRight, TrendingUp, Home, Building2, Loader2 } fr
 import { useLocale } from "@/lib/locale";
 import { articles as staticArticles } from "@/lib/articles";
 import { supabase } from "@/lib/supabase";
+import MinhLeJournal from "@/components/MinhLeJournal";
 
 interface DbArticle {
   id: string;
@@ -193,6 +194,8 @@ function TinTucContent() {
           </button>
         ))}
       </div>
+
+      {(!activeCategory || activeCategory === "Kiến thức") && <MinhLeJournal />}
 
       {loading ? (
         <div className="flex items-center justify-center py-20 text-gray-400">
