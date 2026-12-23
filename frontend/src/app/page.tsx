@@ -10,6 +10,7 @@ import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabase";
 import { dbToProperty, LISTING_SELECT, type DbListing } from "@/lib/listingAdapter";
 import type { Property } from "@/lib/data";
+import MinhLeJournal from "@/components/MinhLeJournal";
 
 export default function HomePage() {
   const { locale } = useLocale();
@@ -217,6 +218,7 @@ export default function HomePage() {
         </Link>
       </section>
 
+      <MinhLeJournal home />
       {/* News CTA */}
       <section className="max-w-7xl mx-auto px-4 pb-10">
         <div className="bg-white rounded-2xl border border-gray-200 p-6 flex items-center justify-between gap-4">

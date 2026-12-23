@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, createContext, useContext } from "react";
+import { useState, useEffect, createContext } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LayoutDashboard, Building2, Users, LogOut, Menu, X, Sun, Moon, Newspaper } from "lucide-react";
@@ -10,12 +10,10 @@ import { ADMIN_EMAILS } from "@/lib/config";
 
 // Keep context for backwards compat with admin/page.tsx
 type AuthCtx = { token: string | null; setToken: (t: string | null) => void };
-export const AdminAuthContext = createContext<AuthCtx>({ token: null, setToken: () => {} });
-export const useAdminAuth = () => useContext(AdminAuthContext);
+const AdminAuthContext = createContext<AuthCtx>({ token: null, setToken: () => {} });
 
 type ThemeCtx = { dark: boolean; toggleDark: () => void };
-export const AdminThemeContext = createContext<ThemeCtx>({ dark: false, toggleDark: () => {} });
-export const useAdminTheme = () => useContext(AdminThemeContext);
+const AdminThemeContext = createContext<ThemeCtx>({ dark: false, toggleDark: () => {} });
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const [token, setToken] = useState<string | null>(null);

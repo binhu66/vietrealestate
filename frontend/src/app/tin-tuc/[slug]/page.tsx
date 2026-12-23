@@ -3,6 +3,8 @@ import { notFound, redirect } from "next/navigation";
 import { articles } from "@/lib/articles";
 import { createClient } from "@supabase/supabase-js";
 import ArticleContent from "./ArticleContent";
+import MinhLeArticle from "@/components/MinhLeArticle";
+import { isArticleLanguage, minhLeArticles } from "@/lib/minh-le";
 
 export const runtime = "edge";
 
@@ -17,9 +19,25 @@ function getSupabase() {
 
 
 export async function generateMetadata(
-  { params }: { params: Promise<{ slug: string }> }
+  { params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ lang?: string }> }
 ): Promise<Metadata> {
   const { slug } = await params;
+  const journal = minhLeArticles.find(a => a.slug === slug);
+  if (journal) {
+    const { lang } = await searchParams;
+    const requested = lang ?? null;
+    const language = isArticleLanguage(requested) ? requested : "vi";
+    const title = journal.title[language];
+    return {
+      title: `${title} | Minh Le · BinHorizon`,
+      description: journal.excerpt[language],
+      openGraph: {
+        title, description: journal.excerpt[language], url: `${BASE_URL}/tin-tuc/${slug}`,
+        images: [{ url: `${BASE_URL}${journal.cover}`, width: 1536, height: 1024 }],
+        type: "article", publishedTime: journal.date, authors: ["Minh Le"],
+      },
+    };
+  }
 
   // Check static articles first
   const staticArticle = articles.find(a => a.slug === slug);
@@ -69,9 +87,15 @@ export async function generateMetadata(
 }
 
 export default async function ArticlePage(
-  { params }: { params: Promise<{ slug: string }> }
+  { params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ lang?: string }> }
 ) {
   const { slug } = await params;
+  const journal = minhLeArticles.find(a => a.slug === slug);
+  if (journal) {
+    const { lang } = await searchParams;
+    const requested = lang ?? null;
+    return <MinhLeArticle article={journal} initialLanguage={isArticleLanguage(requested) ? requested : undefined} />;
+  }
 
   // Static articles
   const staticArticle = articles.find(a => a.slug === slug);
