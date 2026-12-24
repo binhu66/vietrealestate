@@ -1,4 +1,5 @@
 "use client";
+import { propertyTitle } from "@/lib/propertyLocalization";
 import dynamic from "next/dynamic";
 import { Suspense, useMemo, useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -37,17 +38,13 @@ function countActiveFilters(f: MapFilters): number {
 }
 
 function MapContent() {
-  const { locale, setLocale } = useLocale();
+  const { locale } = useLocale();
   const t = getT(locale);
   const searchParams = useSearchParams();
   const router = useRouter();
   const projectId = searchParams.get("project") ?? undefined;
   const activeProject = featuredProjects.find(p => p.slug === projectId);
   const pl = projectLabels[locale];
-  const queryLanguage = searchParams.get("lang");
-  useEffect(() => {
-    if ((queryLanguage === "vi" || queryLanguage === "en" || queryLanguage === "zh") && queryLanguage !== locale) setLocale(queryLanguage);
-  }, [queryLanguage, locale, setLocale]);
   function selectProject(slug: string) {
     router.replace(`/ban-do?project=${encodeURIComponent(slug)}&lang=${locale}`, { scroll: false });
   }
@@ -84,24 +81,25 @@ function MapContent() {
 
   // ── Active filter chips ──────────────────────────────────────────────────
   const activeChips: { label: string; clear: () => void }[] = [];
+  const priceUnit = { vi: "tỷ", en: "B VND", zh: "十亿越南盾", ko: "십억 동" }[locale];
   if (filters.priceMin !== undefined || filters.priceMax !== undefined) {
     const min = filters.priceMin ?? 0;
     const max = filters.priceMax;
     activeChips.push({
-      label: max && max < 9999 ? `${min}–${max} tỷ` : `≥${min} tỷ`,
+      label: max && max < 9999 ? `${min}–${max} ${priceUnit}` : `≥${min} ${priceUnit}`,
       clear: () => setFilters(f => ({ ...f, priceMin: undefined, priceMax: undefined })),
     });
   }
   filters.categoryIds.forEach(id => {
     const cat = categories.find(c => c.id === id);
     if (cat) activeChips.push({
-      label: cat.label,
+      label: t.categories[id as keyof typeof t.categories] ?? cat.label,
       clear: () => setFilters(f => ({ ...f, categoryIds: f.categoryIds.filter(x => x !== id) })),
     });
   });
   if (filters.bedroomsMin !== undefined) {
     activeChips.push({
-      label: `${filters.bedroomsMin}+ PN`,
+      label: `${filters.bedroomsMin}+ ${t.map.bedroomsAbbr}`,
       clear: () => setFilters(f => ({ ...f, bedroomsMin: undefined })),
     });
   }
@@ -276,7 +274,7 @@ function MapContent() {
                 className="flex gap-3 p-3 hover:bg-gray-50 border-b border-gray-100 transition-colors group"
               >
                 <div className="relative shrink-0">
-                  <img src={p.images[0]} alt={p.title} className="w-16 h-14 object-cover rounded-lg" />
+                  <img src={p.images[0]} alt={propertyTitle(p, locale)} className="w-16 h-14 object-cover rounded-lg" />
                   {!p.lat && (
                     <div className="absolute inset-0 bg-black/30 rounded-lg flex items-center justify-center">
                       <MapPin className="w-3 h-3 text-white opacity-70" />
@@ -291,7 +289,7 @@ function MapContent() {
                     {p.isVip && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-yellow-100 text-yellow-700">VIP</span>}
                   </div>
                   <div className="text-red-600 font-bold text-sm leading-tight">{formatPrice(p.price, p.priceUnit, locale)}</div>
-                  <div className="text-gray-800 text-xs font-medium truncate group-hover:text-red-700 transition-colors">{p.title}</div>
+                  <div className="text-gray-800 text-xs font-medium truncate group-hover:text-red-700 transition-colors">{propertyTitle(p, locale)}</div>
                   <div className="text-gray-400 text-xs flex items-center gap-2 mt-0.5">
                     <span className="truncate">{p.district}</span>
                     {p.area && <span>· {p.area}m²</span>}
@@ -336,12 +334,13 @@ function MapContent() {
 }
 
 export default function BanDoPage() {
+  const { locale } = useLocale();
   return (
     <Suspense fallback={
       <div className="h-[calc(100vh-5.75rem)] flex items-center justify-center text-gray-500">
         <div className="text-center space-y-2">
           <div className="w-8 h-8 border-2 border-red-500 border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-sm">Đang tải bản đồ...</p>
+          <p className="text-sm">{getT(locale).map.loading}</p>
         </div>
       </div>
     }>

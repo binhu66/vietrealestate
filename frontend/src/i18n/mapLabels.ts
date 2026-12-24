@@ -1,0 +1,38 @@
+export const mapLabels = {
+  vi: {
+    conditions: "Điều kiện lọc", price: "Giá", type: "Loại BĐS", rooms: "Phòng ngủ", more: "Thêm",
+    customPrice: "Tự chỉnh giá", min: "Tối thiểu", max: "Tối đa", range: "Khoảng giá",
+    propertyType: "Loại bất động sản", minRooms: "Số phòng ngủ tối thiểu", area: "Diện tích",
+    reset: "Đặt lại", apply: "Xác nhận", drawHint: "Nhấn để vẽ vùng tìm kiếm", done: "Xong",
+    styles: "Kiểu bản đồ", street: "Đường phố", satellite: "Vệ tinh", light: "Sáng", dark: "Tối", terrain: "Địa hình",
+    zoomIn: "Phóng to", zoomOut: "Thu nhỏ", locate: "Vị trí của tôi", finish: "Kết thúc vẽ",
+    clear: "Xóa vùng vẽ", draw: "Vẽ vùng tìm kiếm", close: "Đóng", detail: "Xem chi tiết",
+  },
+  en: {
+    conditions: "Filter options", price: "Price", type: "Property type", rooms: "Bedrooms", more: "More",
+    customPrice: "Set price range", min: "Minimum", max: "Maximum", range: "Price range",
+    propertyType: "Property type", minRooms: "Minimum bedrooms", area: "Area",
+    reset: "Reset", apply: "Apply", drawHint: "Click to draw a search area", done: "Done",
+    styles: "Map style", street: "Street", satellite: "Satellite", light: "Light", dark: "Dark", terrain: "Terrain",
+    zoomIn: "Zoom in", zoomOut: "Zoom out", locate: "My location", finish: "Finish drawing",
+    clear: "Clear drawn area", draw: "Draw search area", close: "Close", detail: "View details",
+  },
+  zh: {
+    conditions: "筛选条件", price: "价格", type: "房产类型", rooms: "卧室", more: "更多",
+    customPrice: "自定义价格", min: "最低", max: "最高", range: "价格范围",
+    propertyType: "房产类型", minRooms: "最少卧室数", area: "面积",
+    reset: "重置", apply: "确认", drawHint: "点击绘制搜索区域", done: "完成",
+    styles: "地图样式", street: "街道", satellite: "卫星", light: "浅色", dark: "深色", terrain: "地形",
+    zoomIn: "放大", zoomOut: "缩小", locate: "我的位置", finish: "结束绘制",
+    clear: "清除绘制区域", draw: "绘制搜索区域", close: "关闭", detail: "查看详情",
+  },
+  ko: {
+    conditions: "검색 조건", price: "가격", type: "부동산 유형", rooms: "침실", more: "더 보기",
+    customPrice: "가격 범위 직접 설정", min: "최소", max: "최대", range: "가격 범위",
+    propertyType: "부동산 유형", minRooms: "최소 침실 수", area: "면적",
+    reset: "초기화", apply: "확인", drawHint: "클릭하여 검색 영역 그리기", done: "완료",
+    styles: "지도 스타일", street: "거리 지도", satellite: "위성", light: "밝게", dark: "어둡게", terrain: "지형",
+    zoomIn: "확대", zoomOut: "축소", locate: "내 위치", finish: "그리기 종료",
+    clear: "그린 영역 지우기", draw: "검색 영역 그리기", close: "닫기", detail: "상세 보기",
+  },
+};

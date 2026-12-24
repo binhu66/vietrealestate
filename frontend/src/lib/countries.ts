@@ -17,7 +17,7 @@ export interface Country {
   code: CountryCode;
   flag: string;
   /** Display name keyed by locale; falls back to `en`. */
-  name: Record<"vi" | "en" | "zh", string>;
+  name: Record<"vi" | "en" | "zh" | "ko", string>;
   /** Currency ISO code (display + future conversion). */
   currency: string;
   /** Whether listings/agents/news are populated. */
@@ -30,7 +30,7 @@ export const COUNTRIES: readonly Country[] = [
   {
     code: "vn",
     flag: "🇻🇳",
-    name: { vi: "Việt Nam", en: "Vietnam", zh: "越南" },
+    name: { vi: "Việt Nam", en: "Vietnam", zh: "越南", ko: "베트남" },
     currency: "VND",
     live: true,
     host: "binhorizon.com",
@@ -38,49 +38,49 @@ export const COUNTRIES: readonly Country[] = [
   {
     code: "sg",
     flag: "🇸🇬",
-    name: { vi: "Singapore", en: "Singapore", zh: "新加坡" },
+    name: { vi: "Singapore", en: "Singapore", zh: "新加坡", ko: "싱가포르" },
     currency: "SGD",
     live: false,
   },
   {
     code: "my",
     flag: "🇲🇾",
-    name: { vi: "Malaysia", en: "Malaysia", zh: "马来西亚" },
+    name: { vi: "Malaysia", en: "Malaysia", zh: "马来西亚", ko: "말레이시아" },
     currency: "MYR",
     live: false,
   },
   {
     code: "th",
     flag: "🇹🇭",
-    name: { vi: "Thái Lan", en: "Thailand", zh: "泰国" },
+    name: { vi: "Thái Lan", en: "Thailand", zh: "泰国", ko: "태국" },
     currency: "THB",
     live: false,
   },
   {
     code: "id",
     flag: "🇮🇩",
-    name: { vi: "Indonesia", en: "Indonesia", zh: "印度尼西亚" },
+    name: { vi: "Indonesia", en: "Indonesia", zh: "印度尼西亚", ko: "인도네시아" },
     currency: "IDR",
     live: false,
   },
   {
     code: "ph",
     flag: "🇵🇭",
-    name: { vi: "Philippines", en: "Philippines", zh: "菲律宾" },
+    name: { vi: "Philippines", en: "Philippines", zh: "菲律宾", ko: "필리핀" },
     currency: "PHP",
     live: false,
   },
   {
     code: "kh",
     flag: "🇰🇭",
-    name: { vi: "Campuchia", en: "Cambodia", zh: "柬埔寨" },
+    name: { vi: "Campuchia", en: "Cambodia", zh: "柬埔寨", ko: "캄보디아" },
     currency: "USD",
     live: false,
   },
   {
     code: "la",
     flag: "🇱🇦",
-    name: { vi: "Lào", en: "Laos", zh: "老挝" },
+    name: { vi: "Lào", en: "Laos", zh: "老挝", ko: "라오스" },
     currency: "LAK",
     live: false,
   },

@@ -1,4 +1,5 @@
 "use client";
+import { propertyTitle } from "@/lib/propertyLocalization";
 import Link from "next/link";
 import { Heart, Eye, MapPin, BedDouble, Bath, Maximize2 } from "lucide-react";
 import type { Property } from "@/lib/data";
@@ -23,10 +24,7 @@ export default function PropertyCard({ property, viewMode = "grid" }: Props) {
     await toggle(property.id);
   }
 
-  const title =
-    locale === "en" && property.titleEn ? property.titleEn
-    : locale === "zh" && property.titleZh ? property.titleZh
-    : property.title;
+  const title = propertyTitle(property, locale);
 
   if (viewMode === "list") {
     return (

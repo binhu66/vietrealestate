@@ -153,6 +153,7 @@ function TinTucContent() {
     vi: { heading: "Tin tức & Thị trường", sub: "Cập nhật mới nhất về bất động sản Việt Nam", readMore: "Đọc thêm", minRead: "phút đọc", latest: "Mới nhất", all: "Tất cả", subscribe: "Đăng ký nhận bản tin thị trường", subscribeDesc: "Nhận cập nhật thị trường BĐS Việt Nam hàng tuần. Không spam.", emailPlaceholder: "Địa chỉ email của bạn", btn: "Đăng ký" },
     en: { heading: "News & Market", sub: "Latest updates on Vietnam real estate", readMore: "Read more", minRead: "min read", latest: "Latest", all: "All", subscribe: "Subscribe to Market Updates", subscribeDesc: "Weekly updates on Vietnam real estate market. No spam.", emailPlaceholder: "Your email address", btn: "Subscribe" },
     zh: { heading: "新闻与市场", sub: "越南房地产最新动态", readMore: "阅读更多", minRead: "分钟", latest: "最新", all: "全部", subscribe: "订阅市场快讯", subscribeDesc: "每周接收越南房产市场最新动态，无垃圾邮件", emailPlaceholder: "您的邮箱地址", btn: "订阅" },
+    ko: { heading: "뉴스 및 시장", sub: "베트남 부동산 최신 소식", readMore: "더 읽기", minRead: "분", latest: "최신", all: "전체", subscribe: "시장 소식 구독", subscribeDesc: "매주 베트남 부동산 소식을 받아보세요.", emailPlaceholder: "이메일 주소", btn: "구독" },
   }[locale] ?? { heading: "Tin tức & Thị trường", sub: "Cập nhật mới nhất về bất động sản Việt Nam", readMore: "Đọc thêm", minRead: "phút đọc", latest: "Mới nhất", all: "Tất cả", subscribe: "Đăng ký nhận bản tin thị trường", subscribeDesc: "Nhận cập nhật thị trường BĐS Việt Nam hàng tuần. Không spam.", emailPlaceholder: "Địa chỉ email của bạn", btn: "Đăng ký" };
 
   return (

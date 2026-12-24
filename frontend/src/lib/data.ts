@@ -15,6 +15,7 @@ export interface Property {
   titleEn?: string;
   titleZh?: string;
   price: number;
+  priceVnd?: number;
   priceUnit: "ty" | "trieu" | "trieu/thang" | "nghin/thang";
   area: number;
   bedrooms?: number;
@@ -28,6 +29,9 @@ export interface Property {
   type: PropertyType;
   images: string[];
   description: string;
+  descriptionEn?: string;
+  descriptionZh?: string;
+  descriptionKo?: string;
   postedAt: string;
   contactName: string;
   contactPhone: string;
@@ -360,12 +364,20 @@ export const cities = [
   "Long An",
 ];
 
-export function formatPrice(price: number, unit: string, locale: "vi" | "en" | "zh" = "vi"): string {
+export function formatPrice(price: number, unit: string, locale: "vi" | "en" | "zh" | "ko" = "vi"): string {
+  if (locale === "ko") {
+    if (unit === "ty") return `${Number((price * 10).toFixed(2)).toLocaleString("ko-KR")}억 동`;
+    if (unit === "trieu") return `${price}백만 동`;
+    if (unit === "trieu/thang") return `${price}백만 동/월`;
+    if (unit === "nghin/thang") return `${price}천 동/월`;
+    return `${price}`;
+  }
   if (locale === "zh") {
-    if (unit === "ty") return `${price} 十亿`;
-    if (unit === "trieu") return `${price} 百万`;
-    if (unit === "trieu/thang") return `${price} 百万/月`;
-    if (unit === "nghin/thang") return `${price}千/月`;
+    const n = (v: number) => Number(v.toFixed(2)).toLocaleString("zh-CN");
+    if (unit === "ty") return `${n(price * 10)}亿越南盾`;
+    if (unit === "trieu") return `${n(price * 100)}万越南盾`;
+    if (unit === "trieu/thang") return `${n(price * 100)}万越南盾/月`;
+    if (unit === "nghin/thang") return `${n(price * 1000)}越南盾/月`;
     return `${price}`;
   }
   if (locale === "en") {

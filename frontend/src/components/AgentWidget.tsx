@@ -6,6 +6,7 @@ import { X, Phone, MessageCircle, ChevronDown } from "lucide-react";
 import { useLocale } from "@/lib/locale";
 
 const AGENT_T = {
+  ko: { title: "부동산 상담", greeting: "안녕하세요! 원하시는 부동산을 찾도록 도와드릴게요 🏠", agent: "상담사", needHelp: "상담이 필요하세요?", chatWithUs: "상담하기" },
   vi: { title: "Tư vấn bất động sản", greeting: "Xin chào! Bạn cần tư vấn về bất động sản? Tôi sẵn sàng hỗ trợ bạn tìm căn nhà phù hợp nhất 🏠", agent: "Tư vấn viên", needHelp: "Cần tư vấn?", chatWithUs: "Chat với chúng tôi" },
   en: { title: "Real Estate Advisor", greeting: "Hi! Need help with real estate? I'm here to help you find the perfect home 🏠", agent: "Agent", needHelp: "Need advice?", chatWithUs: "Chat with us" },
   zh: { title: "房产顾问", greeting: "您好！需要房产咨询吗？我会帮您找到最合适的房源 🏠", agent: "顾问", needHelp: "需要咨询？", chatWithUs: "与我们聊聊" },

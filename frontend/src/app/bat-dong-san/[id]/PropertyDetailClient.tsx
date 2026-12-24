@@ -1,4 +1,5 @@
 "use client";
+import { propertyTitle } from "@/lib/propertyLocalization";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import {
@@ -13,6 +14,7 @@ import { useLocale } from "@/lib/locale";
 import { getT } from "@/i18n";
 import { supabase } from "@/lib/supabase";
 import { useSaved } from "@/lib/savedContext";
+import { detailLabels, localizeAddress, localizePropertyValue, pricePerSquareMetre, propertyDescription } from "@/lib/propertyLocalization";
 
 export default function PropertyDetailClient({
   property,
@@ -23,6 +25,11 @@ export default function PropertyDetailClient({
 }) {
   const { locale } = useLocale();
   const t = getT(locale);
+  const l = detailLabels[locale];
+  const description = propertyDescription(property, locale);
+  const unitPrice = pricePerSquareMetre(property);
+  const unitPriceText = unitPrice.toLocaleString({ vi: "vi-VN", en: "en-US", zh: "zh-CN", ko: "ko-KR" }[locale], { maximumFractionDigits: 0 });
+  const unitPriceUnit = { vi: "₫/m²", en: "VND/m²", zh: "越南盾/平方米", ko: "동/m²" }[locale];
   const { savedIds, toggle } = useSaved();
   const saved = savedIds.has(property.id);
   const [imgIdx, setImgIdx] = useState(0);
@@ -47,10 +54,7 @@ export default function PropertyDetailClient({
     }
   }
 
-  const title =
-    locale === "en" && property.titleEn ? property.titleEn
-    : locale === "zh" && property.titleZh ? property.titleZh
-    : property.title;
+  const title = propertyTitle(property, locale);
 
   const categoryLabel = categories.find((c) => c.id === property.category);
 
@@ -58,11 +62,11 @@ export default function PropertyDetailClient({
     <div className="max-w-7xl mx-auto px-4 py-6">
       {/* Breadcrumb */}
       <nav className="text-sm text-gray-500 mb-4 flex items-center gap-2">
-        <Link href="/" className="hover:text-red-600">Trang chủ</Link>
+        <Link href="/" className="hover:text-red-600">{l.home}</Link>
         <span>/</span>
-        <Link href="/bat-dong-san" className="hover:text-red-600">Bất động sản</Link>
+        <Link href="/bat-dong-san" className="hover:text-red-600">{l.property}</Link>
         <span>/</span>
-        <span className="text-gray-800 truncate max-w-xs">{property.title}</span>
+        <span className="text-gray-800 truncate max-w-xs">{title}</span>
       </nav>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -128,7 +132,7 @@ export default function PropertyDetailClient({
                   </span>
                   {categoryLabel && (
                     <span className="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">
-                      {categoryLabel.icon} {locale === "en" ? categoryLabel.labelEn : locale === "zh" ? categoryLabel.labelZh : categoryLabel.label}
+                      {categoryLabel.icon} {t.categories[property.category]}
                     </span>
                   )}
                 </div>
@@ -139,14 +143,14 @@ export default function PropertyDetailClient({
                   onClick={toggleSave}
                   disabled={false}
                   className={`p-2 rounded-lg border transition-colors disabled:opacity-50 ${saved ? "bg-red-50 border-red-300 text-red-600" : "border-gray-200 text-gray-500 hover:bg-gray-50"}`}
-                  title={saved ? "Bỏ lưu" : "Lưu tin"}
+                  title={saved ? l.unsave : l.save}
                 >
                   <Heart className={`w-5 h-5 ${saved ? "fill-red-500" : ""}`} />
                 </button>
                 <button
                   onClick={handleShare}
                   className="p-2 rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50"
-                  title="Chia sẻ"
+                  title={l.share}
                 >
                   <Share2 className="w-5 h-5" />
                 </button>
@@ -154,14 +158,14 @@ export default function PropertyDetailClient({
             </div>
             <div className="mt-3 flex items-center gap-2 text-gray-500 text-sm">
               <MapPin className="w-4 h-4 text-red-500" />
-              <span>{property.address}, {property.district}, {property.city}</span>
+              <span>{localizeAddress([property.address, property.district, property.city].filter(Boolean).join(", "), locale)}</span>
             </div>
             <div className="mt-4 flex flex-wrap items-center gap-4">
               <div>
-                <span className="text-3xl font-black text-red-600">{formatPrice(property.price, property.priceUnit)}</span>
-                {property.area > 0 && (
+                <span className="text-3xl font-black text-red-600">{formatPrice(property.price, property.priceUnit, locale)}</span>
+                {unitPrice > 0 && (
                   <span className="text-gray-500 text-sm ml-2">
-                    · {(property.price / property.area).toFixed(0)} tr/m²
+                    · {unitPriceText} {unitPriceUnit}
                   </span>
                 )}
               </div>
@@ -170,15 +174,15 @@ export default function PropertyDetailClient({
 
           {/* Key info */}
           <div className="bg-white rounded-xl border border-gray-200 p-5">
-            <h2 className="font-bold text-gray-800 mb-4">Thông tin bất động sản</h2>
+            <h2 className="font-bold text-gray-800 mb-4">{l.info}</h2>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {[
-                { icon: <Maximize2 className="w-4 h-4" />, label: "Diện tích", value: `${property.area} m²` },
-                property.bedrooms ? { icon: <BedDouble className="w-4 h-4" />, label: "Phòng ngủ", value: `${property.bedrooms} phòng` } : null,
-                property.bathrooms ? { icon: <Bath className="w-4 h-4" />, label: "Phòng tắm", value: `${property.bathrooms} phòng` } : null,
-                property.floor ? { icon: <Home className="w-4 h-4" />, label: "Tầng", value: `Tầng ${property.floor}` } : null,
-                property.direction ? { icon: <Compass className="w-4 h-4" />, label: "Hướng", value: property.direction } : null,
-                property.legalStatus ? { icon: <FileText className="w-4 h-4" />, label: "Pháp lý", value: property.legalStatus } : null,
+                { icon: <Maximize2 className="w-4 h-4" />, label: t.property.area, value: `${property.area} m²` },
+                property.bedrooms ? { icon: <BedDouble className="w-4 h-4" />, label: t.property.bedrooms, value: `${property.bedrooms} ${l.room}` } : null,
+                property.bathrooms ? { icon: <Bath className="w-4 h-4" />, label: t.property.bathrooms, value: `${property.bathrooms} ${l.room}` } : null,
+                property.floor ? { icon: <Home className="w-4 h-4" />, label: l.floor, value: `${l.floor} ${property.floor}` } : null,
+                property.direction ? { icon: <Compass className="w-4 h-4" />, label: l.direction, value: localizePropertyValue(property.direction, locale) } : null,
+                property.legalStatus ? { icon: <FileText className="w-4 h-4" />, label: l.legal, value: localizePropertyValue(property.legalStatus, locale) } : null,
               ].filter(Boolean).map((item: any) => (
                 <div key={item.label} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
                   <div className="text-red-500">{item.icon}</div>
@@ -193,30 +197,31 @@ export default function PropertyDetailClient({
 
           {/* Description */}
           <div className="bg-white rounded-xl border border-gray-200 p-5">
-            <h2 className="font-bold text-gray-800 mb-3">Mô tả chi tiết</h2>
-            <p className="text-gray-700 leading-relaxed text-sm">{property.description}</p>
+            <h2 className="font-bold text-gray-800 mb-3">{l.description}</h2>
+            {!description && property.description && <p className="text-xs text-gray-500 mb-2">{l.original} · VI</p>}
+            <p className="text-gray-700 leading-relaxed text-sm">{description || property.description}</p>
           </div>
 
           {/* Address */}
           <div className="bg-white rounded-xl border border-gray-200 p-5">
             <h2 className="font-bold text-gray-800 mb-3 flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-red-500" /> Địa chỉ
+              <MapPin className="w-4 h-4 text-red-500" /> {l.address}
             </h2>
             <div className="text-sm text-gray-700 space-y-2">
               <div className="grid grid-cols-2 gap-2">
-                <div><span className="text-gray-500">Địa chỉ:</span> <span className="font-medium">{property.address}</span></div>
-                <div><span className="text-gray-500">Quận/Huyện:</span> <span className="font-medium">{property.district}</span></div>
-                <div><span className="text-gray-500">Tỉnh/TP:</span> <span className="font-medium">{property.city}</span></div>
+                <div><span className="text-gray-500">{l.address}:</span> <span className="font-medium">{localizeAddress(property.address, locale)}</span></div>
+                <div><span className="text-gray-500">{l.district}:</span> <span className="font-medium">{localizeAddress(property.district, locale)}</span></div>
+                <div><span className="text-gray-500">{l.city}:</span> <span className="font-medium">{localizeAddress(property.city, locale)}</span></div>
                 {property.lat && property.lng && (
                   <div><span className="text-gray-500">GPS:</span> <span className="font-mono text-xs">{property.lat.toFixed(4)}, {property.lng.toFixed(4)}</span></div>
                 )}
               </div>
               {property.lat && property.lng && (
                 <Link
-                  href={`/ban-do?lat=${property.lat}&lng=${property.lng}&id=${property.id}`}
+                  href={`/ban-do?lat=${property.lat}&lng=${property.lng}&id=${property.id}&lang=${locale}`}
                   className="inline-flex items-center gap-2 mt-2 text-blue-600 hover:text-blue-800 text-sm font-medium"
                 >
-                  🗺️ Xem trên bản đồ
+                  🗺️ {l.map}
                 </Link>
               )}
             </div>
@@ -233,7 +238,7 @@ export default function PropertyDetailClient({
               <div>
                 <div className="font-semibold text-gray-800">{property.contactName}</div>
                 <div className="text-xs text-green-600 flex items-center gap-1">
-                  <span className="w-2 h-2 bg-green-500 rounded-full inline-block" /> Đang online
+                  <span className="w-2 h-2 bg-green-500 rounded-full inline-block" /> {l.online}
                 </div>
               </div>
             </div>
@@ -251,13 +256,13 @@ export default function PropertyDetailClient({
               className="w-full bg-[#0068FF] text-white font-bold py-3 rounded-xl hover:bg-[#0057d9] transition-colors flex items-center justify-center gap-2 mb-3"
             >
               <svg viewBox="0 0 48 48" className="w-5 h-5 fill-white"><path d="M24 4C12.954 4 4 12.954 4 24s8.954 20 20 20 20-8.954 20-20S35.046 4 24 4zm9.6 27.2c-.4.8-1.6 1.6-2.8 1.6-.4 0-.8 0-1.2-.4-2-1.2-4-2.8-5.6-4.8-1.6-2-2.8-4-3.6-6-.4-.8-.4-1.6 0-2.4.4-.8 1.2-1.2 2-1.2.4 0 .8.4.8.4l1.6 2.4c.4.4.4 1.2 0 1.6l-.8.8c.4.8.8 1.6 1.6 2.4.8.8 1.6 1.2 2.4 1.6l.8-.8c.4-.4 1.2-.4 1.6 0l2.4 1.6c.4.4.4.4.4.8.4.4 0 1.2-.4 2z"/></svg>
-              Chat Zalo
+              {l.chat}
             </a>
             {/* Quick inquiry */}
             <div className="border-t border-gray-100 pt-4">
-              <p className="text-xs font-semibold text-gray-600 mb-2">📋 Yêu cầu xem nhà</p>
+              <p className="text-xs font-semibold text-gray-600 mb-2">📋 {l.inquiry}</p>
               <textarea
-                placeholder="Nhắn tin cho chủ nhà: Tôi muốn xem nhà vào..."
+                placeholder={l.placeholder}
                 rows={3}
                 className="w-full text-xs border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:border-blue-400 resize-none"
               />
@@ -267,22 +272,22 @@ export default function PropertyDetailClient({
                 rel="noopener noreferrer"
                 className="mt-2 w-full bg-gray-900 text-white text-xs font-semibold py-2.5 rounded-xl hover:bg-gray-700 transition-colors flex items-center justify-center gap-1.5"
               >
-                Gửi qua Zalo
+                {l.send}
               </a>
             </div>
 
             <div className="text-xs text-gray-500 space-y-2 border-t border-gray-100 pt-3">
               <div className="flex items-center gap-2">
                 <Eye className="w-3.5 h-3.5" />
-                <span>{property.views?.toLocaleString()} lượt xem</span>
+                <span>{property.views?.toLocaleString()} {l.views}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Calendar className="w-3.5 h-3.5" />
-                <span>Đăng ngày {property.postedAt}</span>
+                <span>{l.posted} {property.postedAt}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Shield className="w-3.5 h-3.5 text-green-500" />
-                <span className="text-green-600">Đã xác minh thông tin</span>
+                <span className="text-green-600">{l.verified}</span>
               </div>
             </div>
           </div>

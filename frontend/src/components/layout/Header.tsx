@@ -25,6 +25,7 @@ export default function Header() {
     { code: "vi", label: "Tiếng Việt", flag: "🇻🇳" },
     { code: "en", label: "English",    flag: "🇺🇸" },
     { code: "zh", label: "中文",        flag: "🇨🇳" },
+    { code: "ko", label: "한국어",      flag: "🇰🇷" },
   ];
 
   const navLinks = [
@@ -32,7 +33,7 @@ export default function Header() {
     { href: "/cho-thue",     label: t.nav.thue },
     { href: "/thuong-mai",   label: t.nav.thuongMai },
     { href: "/ban-do",       label: t.nav.banDo },
-    { href: "/tai-chinh",    label: locale === "zh" ? "💰 金融" : locale === "en" ? "💰 Finance" : "💰 Tài chính" },
+    { href: "/tai-chinh",    label: locale === "ko" ? "💰 금융" : locale === "zh" ? "💰 金融" : locale === "en" ? "💰 Finance" : "💰 Tài chính" },
     { href: "/moi-gioi",     label: t.nav.moiGioi },
     { href: "/tin-tuc",      label: t.nav.tinTuc },
   ];
@@ -72,7 +73,7 @@ export default function Header() {
           </div>
           <div className="leading-none">
             <div className="font-black text-red-600 text-lg tracking-tight">BinHorizon</div>
-            <div className="text-gray-400 text-[10px] leading-tight">{locale === "zh" ? "越南房产" : locale === "en" ? "Vietnam Real Estate" : "Bất động sản Việt Nam"}</div>
+            <div className="text-gray-400 text-[10px] leading-tight">{locale === "ko" ? "베트남 부동산" : locale === "zh" ? "越南房产" : locale === "en" ? "Vietnam Real Estate" : "Bất động sản Việt Nam"}</div>
           </div>
         </Link>
 

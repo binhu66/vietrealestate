@@ -72,6 +72,7 @@ export default function MoiGioiPage() {
     vi: { title: "Môi giới bất động sản", sub: "Kết nối với chuyên gia uy tín nhất tại địa phương", verified: "Đã xác minh", listings: "tin đăng", contact: "Liên hệ", zalo: "Nhắn Zalo", search: "Tìm môi giới..." },
     en: { title: "Real Estate Agents", sub: "Connect with trusted local experts", verified: "Verified", listings: "listings", contact: "Contact", zalo: "Chat Zalo", search: "Search agents..." },
     zh: { title: "房产中介", sub: "与当地最受信赖的专家联系", verified: "已认证", listings: "房源", contact: "联系", zalo: "Zalo联系", search: "搜索中介..." },
+    ko: { title: "부동산 중개인", sub: "현지 중개인에게 문의하세요", verified: "확인됨", listings: "매물", contact: "연락", zalo: "Zalo 채팅", search: "중개인 검색..." },
   }[locale] ?? { title: "Môi giới bất động sản", sub: "Kết nối với chuyên gia uy tín nhất tại địa phương", verified: "Đã xác minh", listings: "tin đăng", contact: "Liên hệ", zalo: "Nhắn Zalo", search: "Tìm môi giới..." };
 
   return (

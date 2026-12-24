@@ -9,6 +9,7 @@ const labels = {
   vi: ["Góc nhà ở cùng Minh Le", "Xem tất cả", "Thu gọn", "Đọc bài"],
   en: ["Housing notes by Minh Le", "View all", "Show less", "Read article"],
   zh: ["Minh Le 房产专栏", "查看全部", "收起", "阅读文章"],
+  ko: ["Minh Le 부동산 칼럼", "전체 보기", "접기", "글 읽기"],
 };
 
 export default function MinhLeJournal({ home = false }: { home?: boolean }) {

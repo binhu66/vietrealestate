@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import { LocaleContext } from "@/lib/locale";
 import type { Locale } from "@/i18n";
@@ -13,29 +13,31 @@ export default function LocaleProvider({ children }: { children: React.ReactNode
     return isAdmin ? "en" : "vi";
   });
 
-  useEffect(() => {
-    const stored = localStorage.getItem("vr_locale") as Locale | null;
-    let next: Locale;
-    if (stored === "vi" || stored === "en" || stored === "zh") {
-      next = stored;
-    } else {
-      next = pathname?.startsWith("/admin") ? "en" : "vi";
-      localStorage.setItem("vr_locale", next);
-    }
-    setLocaleState(next);
-    // Keep <html lang> in sync for SEO (Google reads this signal)
-    if (typeof document !== "undefined") {
-      document.documentElement.lang = next;
-    }
+  const applyLocale = useCallback((l: Locale) => {
+    setLocaleState(l);
+    try { localStorage.setItem("vr_locale", l); } catch { /* Storage may be disabled. */ }
+    document.documentElement.lang = l;
   }, []);
 
-  function setLocale(l: Locale) {
-    setLocaleState(l);
-    localStorage.setItem("vr_locale", l);
-    if (typeof document !== "undefined") {
-      document.documentElement.lang = l;
+  useEffect(() => {
+    function readLanguage() {
+      const query = new URL(window.location.href).searchParams.get("lang");
+      let stored: string | null = null;
+      try { stored = localStorage.getItem("vr_locale"); } catch { /* Storage may be disabled. */ }
+      const valid = (value: string | null): value is Locale => value === "vi" || value === "en" || value === "zh" || value === "ko";
+      applyLocale(valid(query) ? query : valid(stored) ? stored : window.location.pathname.startsWith("/admin") ? "en" : "zh");
     }
-  }
+    readLanguage();
+    window.addEventListener("popstate", readLanguage);
+    return () => window.removeEventListener("popstate", readLanguage);
+  }, [pathname, applyLocale]);
+
+  const setLocale = useCallback((l: Locale) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", l);
+    window.history.replaceState(null, "", url.toString());
+    applyLocale(l);
+  }, [applyLocale]);
 
   return (
     <LocaleContext.Provider value={{ locale, setLocale }}>

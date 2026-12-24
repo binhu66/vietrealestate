@@ -152,6 +152,16 @@ export default function TaiChinhPage() {
       note: "* 参考利率，实际利率请联系银行",
       viewListings: "寻找合适房产",
     },
+    ko: {
+      title: "부동산 금융 도구", sub: "주택 대출과 임대 수익률을 계산하고 은행 금리를 비교하세요",
+      mortgage: "주택 대출 계산기", propPrice: "부동산 가격 (십억 동)", downPct: "자기자본 비율 (%)",
+      years: "대출 기간 (년)", rate: "연이율 (%)", orChooseBank: "은행 선택",
+      monthly: "월 상환액", principal: "대출금", totalInterest: "총 이자", totalPayment: "총 상환액",
+      roi: "임대 수익률 계산기", roiPrice: "매입 가격 (십억 동)", roiRent: "월 임대료 (백만 동)",
+      roiCost: "운영 비용 (연 %)", grossYield: "총 수익률", netYield: "순 수익률", payback: "회수 기간",
+      paybackUnit: "년", bankRates: "현재 은행 금리", maxLTV: "최대 담보대출 비율",
+      note: "* 참고 금리입니다. 실제 금리는 은행에 문의하세요.", viewListings: "매물 찾기",
+    },
   }[locale] ?? {} as never;
 
   return (

@@ -2,6 +2,9 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 import { categories } from "@/lib/data";
+import { useLocale } from "@/lib/locale";
+import { getT } from "@/i18n";
+import { mapLabels } from "@/i18n/mapLabels";
 
 export interface MapFilters {
   priceMin?: number;
@@ -49,6 +52,9 @@ interface Props {
 }
 
 export default function MapFilterModal({ open, onClose, listingTab, filters, onChange }: Props) {
+  const { locale } = useLocale();
+  const l = mapLabels[locale];
+  const categoriesT = getT(locale).categories;
   const [tab, setTab] = useState<Tab>("price");
   const [local, setLocal] = useState<MapFilters>({ ...filters });
 
@@ -91,13 +97,15 @@ export default function MapFilterModal({ open, onClose, listingTab, filters, onC
   if (!open) return null;
 
   const priceRanges = listingTab === "thue" ? PRICE_RANGES_THUE : PRICE_RANGES_BAN;
-  const priceUnit   = listingTab === "thue" ? "tr/th" : "tỷ";
+  const priceUnit = listingTab === "thue"
+    ? { vi: "triệu/tháng", en: "million VND/month", zh: "百万越南盾/月", ko: "백만 동/월" }[locale]
+    : { vi: "tỷ", en: "billion VND", zh: "十亿越南盾", ko: "십억 동" }[locale];
 
   const TABS: { id: Tab; label: string }[] = [
-    { id: "price", label: "Giá" },
-    { id: "type",  label: "Loại BĐS" },
-    { id: "rooms", label: "Phòng ngủ" },
-    { id: "more",  label: "Thêm" },
+    { id: "price", label: l.price },
+    { id: "type", label: l.type },
+    { id: "rooms", label: l.rooms },
+    { id: "more", label: l.more },
   ];
 
   return (
@@ -107,7 +115,7 @@ export default function MapFilterModal({ open, onClose, listingTab, filters, onC
 
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
-          <h3 className="font-bold text-gray-900 text-base">Điều kiện lọc</h3>
+          <h3 className="font-bold text-gray-900 text-base">{l.conditions}</h3>
           <button onClick={onClose} className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors">
             <X className="w-4 h-4 text-gray-600" />
           </button>
@@ -132,17 +140,17 @@ export default function MapFilterModal({ open, onClose, listingTab, filters, onC
           {/* ——— PRICE ——— */}
           {tab === "price" && <>
             <div>
-              <p className="text-sm font-semibold text-gray-700 mb-2">Tự chỉnh giá ({priceUnit})</p>
+              <p className="text-sm font-semibold text-gray-700 mb-2">{l.customPrice} ({priceUnit})</p>
               <div className="flex items-center gap-2">
                 <input
-                  type="number" min="0" placeholder="Thấp nhất"
+                  type="number" min="0" placeholder={l.min}
                   value={local.priceMin ?? ""}
                   onChange={e => patch({ priceMin: e.target.value ? +e.target.value : undefined })}
                   className="flex-1 px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-400"
                 />
                 <span className="text-gray-400 text-sm">—</span>
                 <input
-                  type="number" min="0" placeholder="Cao nhất"
+                  type="number" min="0" placeholder={l.max}
                   value={local.priceMax ?? ""}
                   onChange={e => patch({ priceMax: e.target.value ? +e.target.value : undefined })}
                   className="flex-1 px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-400"
@@ -150,7 +158,7 @@ export default function MapFilterModal({ open, onClose, listingTab, filters, onC
               </div>
             </div>
             <div>
-              <p className="text-sm font-semibold text-gray-700 mb-2">Khoảng giá</p>
+              <p className="text-sm font-semibold text-gray-700 mb-2">{l.range} ({priceUnit})</p>
               <div className="grid grid-cols-3 gap-2">
                 {priceRanges.map(r => (
                   <button
@@ -158,7 +166,7 @@ export default function MapFilterModal({ open, onClose, listingTab, filters, onC
                     onClick={() => togglePrice(r.min, r.max)}
                     className={`py-2 rounded-xl border text-xs font-semibold transition-colors ${isPriceActive(r.min, r.max) ? "border-red-500 bg-red-50 text-red-700" : "border-gray-200 text-gray-600 hover:border-red-300"}`}
                   >
-                    {r.label}
+                    {r.label.replace(/ (tỷ|tr\/th|tr)$/, "")}
                   </button>
                 ))}
               </div>
@@ -168,7 +176,7 @@ export default function MapFilterModal({ open, onClose, listingTab, filters, onC
           {/* ——— TYPE ——— */}
           {tab === "type" && <>
             <div>
-              <p className="text-sm font-semibold text-gray-700 mb-2">Loại bất động sản</p>
+              <p className="text-sm font-semibold text-gray-700 mb-2">{l.propertyType}</p>
               <div className="grid grid-cols-2 gap-2">
                 {categories.map(c => (
                   <button
@@ -177,7 +185,7 @@ export default function MapFilterModal({ open, onClose, listingTab, filters, onC
                     className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border text-sm font-medium transition-colors ${local.categoryIds.includes(c.id) ? "border-red-500 bg-red-50 text-red-700" : "border-gray-200 text-gray-600 hover:border-red-300"}`}
                   >
                     <span>{c.icon}</span>
-                    <span className="truncate">{c.label}</span>
+                    <span className="truncate">{categoriesT[c.id as keyof typeof categoriesT] ?? c.label}</span>
                   </button>
                 ))}
               </div>
@@ -187,7 +195,7 @@ export default function MapFilterModal({ open, onClose, listingTab, filters, onC
           {/* ——— ROOMS ——— */}
           {tab === "rooms" && <>
             <div>
-              <p className="text-sm font-semibold text-gray-700 mb-2">Số phòng ngủ tối thiểu</p>
+              <p className="text-sm font-semibold text-gray-700 mb-2">{l.minRooms}</p>
               <div className="flex gap-2">
                 {BEDROOMS.map(b => {
                   const val = b === "5+" ? 5 : (b as number);
@@ -204,7 +212,7 @@ export default function MapFilterModal({ open, onClose, listingTab, filters, onC
               </div>
             </div>
             <div>
-              <p className="text-sm font-semibold text-gray-700 mb-2">Diện tích (m²)</p>
+              <p className="text-sm font-semibold text-gray-700 mb-2">{l.area} (m²)</p>
               <div className="grid grid-cols-3 gap-2 mb-3">
                 {AREA_PRESETS.map(r => (
                   <button
@@ -218,14 +226,14 @@ export default function MapFilterModal({ open, onClose, listingTab, filters, onC
               </div>
               <div className="flex items-center gap-2">
                 <input
-                  type="number" min="0" placeholder="Tối thiểu"
+                  type="number" min="0" placeholder={l.min}
                   value={local.areaMin ?? ""}
                   onChange={e => patch({ areaMin: e.target.value ? +e.target.value : undefined })}
                   className="flex-1 px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-400"
                 />
                 <span className="text-gray-400">—</span>
                 <input
-                  type="number" min="0" placeholder="Tối đa"
+                  type="number" min="0" placeholder={l.max}
                   value={local.areaMax ?? ""}
                   onChange={e => patch({ areaMax: e.target.value ? +e.target.value : undefined })}
                   className="flex-1 px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-400"
@@ -238,17 +246,17 @@ export default function MapFilterModal({ open, onClose, listingTab, filters, onC
           {/* ——— MORE ——— */}
           {tab === "more" && <>
             <div>
-              <p className="text-sm font-semibold text-gray-700 mb-2">Diện tích (m²)</p>
+              <p className="text-sm font-semibold text-gray-700 mb-2">{l.area} (m²)</p>
               <div className="flex items-center gap-2">
                 <input
-                  type="number" min="0" placeholder="Tối thiểu"
+                  type="number" min="0" placeholder={l.min}
                   value={local.areaMin ?? ""}
                   onChange={e => patch({ areaMin: e.target.value ? +e.target.value : undefined })}
                   className="flex-1 px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-400"
                 />
                 <span className="text-gray-400">—</span>
                 <input
-                  type="number" min="0" placeholder="Tối đa"
+                  type="number" min="0" placeholder={l.max}
                   value={local.areaMax ?? ""}
                   onChange={e => patch({ areaMax: e.target.value ? +e.target.value : undefined })}
                   className="flex-1 px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-400"
@@ -257,7 +265,7 @@ export default function MapFilterModal({ open, onClose, listingTab, filters, onC
               </div>
             </div>
             <div>
-              <p className="text-sm font-semibold text-gray-700 mb-2">Số phòng ngủ tối thiểu</p>
+              <p className="text-sm font-semibold text-gray-700 mb-2">{l.minRooms}</p>
               <div className="flex gap-2">
                 {BEDROOMS.map(b => {
                   const val = b === "5+" ? 5 : (b as number);
@@ -283,13 +291,13 @@ export default function MapFilterModal({ open, onClose, listingTab, filters, onC
             onClick={reset}
             className="flex-1 py-2.5 border border-gray-300 rounded-xl text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
           >
-            Đặt lại
+            {l.reset}
           </button>
           <button
             onClick={apply}
             className="flex-1 py-2.5 bg-red-600 text-white rounded-xl text-sm font-semibold hover:bg-red-700 transition-colors"
           >
-            Xác nhận
+            {l.apply}
           </button>
         </div>
       </div>

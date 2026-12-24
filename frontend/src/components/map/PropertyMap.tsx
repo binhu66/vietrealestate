@@ -1,4 +1,5 @@
 "use client";
+import { propertyTitle } from "@/lib/propertyLocalization";
 import { useEffect, useRef, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { formatPrice } from "@/lib/data";
@@ -9,13 +10,15 @@ import { HandTap } from "@phosphor-icons/react";
 
 import { featuredProjects, projectLabels, type FeaturedProject } from "@/lib/featuredProjects";
 import { useLocale } from "@/lib/locale";
+import { getT } from "@/i18n";
+import { mapLabels } from "@/i18n/mapLabels";
 
 // ── Marker HTML helpers — yhouse-style ────────────────────────────────────────
 // White pill, accent color top bar, black price text, drop shadow, caret pointer
-function pricePillHtml(price: string, accentColor: string, isVip: boolean, txType: "ban" | "thue") {
+function pricePillHtml(price: string, accentColor: string, isVip: boolean, txType: "ban" | "thue", rentLabel: string) {
   const vipGlow = isVip ? `box-shadow:0 0 0 2.5px #f59e0b,0 4px 16px rgba(0,0,0,.25);` : `box-shadow:0 2px 12px rgba(0,0,0,.18);`;
   const tag = txType === "thue"
-    ? `<span style="font-size:8px;font-weight:600;color:${accentColor};letter-spacing:.3px;line-height:1;display:block;margin-bottom:2px;">THUÊ</span>`
+    ? `<span style="font-size:8px;font-weight:600;color:${accentColor};letter-spacing:.3px;line-height:1;display:block;margin-bottom:2px;">${rentLabel}</span>`
     : "";
   return `
     <div style="position:relative;display:inline-flex;flex-direction:column;align-items:center;">
@@ -150,6 +153,8 @@ export default function PropertyMap({ properties, focusLat, focusLng, focusId, f
   const projectSelectRef = useRef(onProjectSelect);
   projectSelectRef.current = onProjectSelect;
   const { locale } = useLocale();
+  const l = mapLabels[locale];
+  const t = getT(locale);
   const pl = projectLabels[locale];
   const [selectedProject, setSelectedProject] = useState<FeaturedProject | null>(null);
   const mapRef        = useRef<HTMLDivElement>(null);
@@ -271,7 +276,7 @@ export default function PropertyMap({ properties, focusLat, focusLng, focusId, f
       return () => clearTimeout(t);
     }
     syncMarkers(L, map);
-  }, [properties]);
+  }, [properties, locale]);
 
   function syncMarkers(L: any, map: any) {
     if (!L || !map || !clusterRef.current) return;
@@ -279,10 +284,10 @@ export default function PropertyMap({ properties, focusLat, focusLng, focusId, f
     properties.forEach(prop => {
       if (!prop.lat || !prop.lng) return;
       const color = prop.type === "ban" ? "#dc2626" : "#2563eb";
-      const price = formatPrice(prop.price, prop.priceUnit);
+      const price = formatPrice(prop.price, prop.priceUnit, locale);
       const icon = L.divIcon({
         className: "",
-        html: pricePillHtml(price, color, prop.isVip, prop.type as "ban" | "thue"),
+        html: pricePillHtml(price, color, prop.isVip, prop.type as "ban" | "thue", t.map.rent),
         iconSize: undefined as any,
         iconAnchor: [0, 0],
       });
@@ -509,9 +514,9 @@ export default function PropertyMap({ properties, focusLat, focusLng, focusId, f
       {drawing && (
         <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[1100] flex items-center gap-3 bg-white/95 backdrop-blur shadow-lg rounded-2xl px-5 py-2.5 border border-red-200">
           <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-          <span className="text-sm font-semibold text-gray-800">Nhấn để vẽ vùng tìm kiếm</span>
+          <span className="text-sm font-semibold text-gray-800">{l.drawHint}</span>
           <button onClick={finishDrawing} className="flex items-center gap-1 bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-red-700 transition-colors">
-            <Check className="w-3.5 h-3.5" /> Xong
+            <Check className="w-3.5 h-3.5" /> {l.done}
           </button>
           <button onClick={clearDrawing} className="text-gray-400 hover:text-gray-600 transition-colors">
             <X className="w-4 h-4" />
@@ -524,7 +529,7 @@ export default function PropertyMap({ properties, focusLat, focusLng, focusId, f
         <>
           <div className="fixed inset-0 z-[1050]" onClick={() => setStyleMenuOpen(false)} />
           <div className="absolute top-4 right-14 z-[1100] bg-white rounded-2xl shadow-2xl border border-gray-100 p-3 w-52">
-            <p className="text-xs font-bold text-gray-500 uppercase tracking-wider px-1 mb-2">Kiểu bản đồ</p>
+            <p className="text-xs font-bold text-gray-500 uppercase tracking-wider px-1 mb-2">{l.styles}</p>
             <div className="space-y-1">
               {MAP_STYLES.map(s => (
                 <button
@@ -536,7 +541,7 @@ export default function PropertyMap({ properties, focusLat, focusLng, focusId, f
                   <div className={`w-11 h-9 rounded-lg overflow-hidden shrink-0 border-2 ${mapStyle === s.id ? "border-red-500" : "border-gray-200"}`}>
                     <img
                       src={s.preview}
-                      alt={s.label}
+                      alt={l[s.id]}
                       className="w-full h-full object-cover"
                       loading="lazy"
                       onError={(e) => {
@@ -547,7 +552,7 @@ export default function PropertyMap({ properties, focusLat, focusLng, focusId, f
                     />
                   </div>
                   <span className={`text-sm font-semibold ${mapStyle === s.id ? "text-red-700" : "text-gray-700"}`}>
-                    {s.label}
+                    {l[s.id]}
                   </span>
                   {mapStyle === s.id && <Check className="w-3.5 h-3.5 text-red-600 ml-auto" />}
                 </button>
@@ -559,10 +564,10 @@ export default function PropertyMap({ properties, focusLat, focusLng, focusId, f
 
       {/* ── Right controls (yhouse style) ───────────────────────────────── */}
       <div className="absolute top-4 right-4 flex flex-col gap-1.5 z-[1000]">
-        <button onClick={handleZoomIn}  title="Phóng to"   className="w-9 h-9 bg-white rounded-xl shadow-md flex items-center justify-center text-gray-700 hover:bg-gray-50 hover:shadow-lg transition-all border border-gray-100">
+        <button onClick={handleZoomIn} title={l.zoomIn} className="w-9 h-9 bg-white rounded-xl shadow-md flex items-center justify-center text-gray-700 hover:bg-gray-50 hover:shadow-lg transition-all border border-gray-100">
           <Plus className="w-4 h-4" />
         </button>
-        <button onClick={handleZoomOut} title="Thu nhỏ"    className="w-9 h-9 bg-white rounded-xl shadow-md flex items-center justify-center text-gray-700 hover:bg-gray-50 hover:shadow-lg transition-all border border-gray-100">
+        <button onClick={handleZoomOut} title={l.zoomOut} className="w-9 h-9 bg-white rounded-xl shadow-md flex items-center justify-center text-gray-700 hover:bg-gray-50 hover:shadow-lg transition-all border border-gray-100">
           <Minus className="w-4 h-4" />
         </button>
 
@@ -570,7 +575,7 @@ export default function PropertyMap({ properties, focusLat, focusLng, focusId, f
 
         <button
           onClick={handleLocate}
-          title="Vị trí của tôi"
+          title={l.locate}
           className={`w-9 h-9 bg-white rounded-xl shadow-md flex items-center justify-center transition-all border border-gray-100 ${locating ? "text-red-500 animate-pulse" : "text-gray-700 hover:bg-gray-50 hover:shadow-lg"}`}
         >
           <Locate className="w-4 h-4" />
@@ -579,7 +584,7 @@ export default function PropertyMap({ properties, focusLat, focusLng, focusId, f
         {/* Draw button */}
         <button
           onClick={drawing ? finishDrawing : polygonActive ? clearDrawing : startDrawing}
-          title={drawing ? "Kết thúc vẽ" : polygonActive ? "Xóa vùng vẽ" : "Vẽ vùng tìm kiếm"}
+          title={drawing ? l.finish : polygonActive ? l.clear : l.draw}
           className={`w-9 h-9 rounded-xl shadow-md flex items-center justify-center transition-all border ${
             drawing      ? "bg-red-600 text-white border-red-600 shadow-lg" :
             polygonActive? "bg-red-50  text-red-600 border-red-300" :
@@ -594,7 +599,7 @@ export default function PropertyMap({ properties, focusLat, focusLng, focusId, f
         {/* Layers / style toggle */}
         <button
           onClick={() => setStyleMenuOpen(o => !o)}
-          title="Kiểu bản đồ"
+          title={l.styles}
           className={`w-9 h-9 rounded-xl shadow-md flex items-center justify-center transition-all border text-sm ${
             styleMenuOpen ? "bg-red-600 text-white border-red-600 shadow-lg" : "bg-white text-gray-700 border-gray-100 hover:bg-gray-50 hover:shadow-lg"
           }`}
@@ -605,7 +610,7 @@ export default function PropertyMap({ properties, focusLat, focusLng, focusId, f
 
       {selectedProject && (
         <section aria-label={selectedProject.name} className="absolute bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-80 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden z-[1000]">
-          <button aria-label="Close project" onClick={() => setSelectedProject(null)} className="absolute top-2 right-2 w-7 h-7 bg-white rounded-full flex items-center justify-center z-10 shadow"><X className="w-4 h-4" /></button>
+          <button aria-label={l.close} onClick={() => setSelectedProject(null)} className="absolute top-2 right-2 w-7 h-7 bg-white rounded-full flex items-center justify-center z-10 shadow"><X className="w-4 h-4" /></button>
           <img src={selectedProject.image} alt={selectedProject.name} className="w-full h-28 md:h-36 object-cover" />
           <div className="p-3">
             <p className="text-[10px] text-amber-700 font-semibold">{pl.category} · {selectedProject.region}</p>
@@ -624,16 +629,16 @@ export default function PropertyMap({ properties, focusLat, focusLng, focusId, f
           <button onClick={() => setSelected(null)} className="absolute top-2 right-2 w-7 h-7 bg-white/80 backdrop-blur rounded-full flex items-center justify-center hover:bg-gray-100 z-10 shadow">
             <X className="w-3.5 h-3.5" />
           </button>
-          <img src={selected.images[0]} alt={selected.title} className="w-full h-36 object-cover" />
+          <img src={selected.images[0]} alt={propertyTitle(selected, locale)} className="w-full h-36 object-cover" />
           <div className="p-3.5">
             <div className="flex items-center gap-2 mb-1">
               <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${selected.type === "ban" ? "bg-red-100 text-red-700" : "bg-blue-100 text-blue-700"}`}>
-                {selected.type === "ban" ? "Bán" : "Thuê"}
+                {selected.type === "ban" ? t.map.sell : t.map.rent}
               </span>
               {selected.isVip && <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-700">VIP</span>}
             </div>
-            <div className="text-red-600 font-black text-lg">{formatPrice(selected.price, selected.priceUnit)}</div>
-            <h3 className="font-semibold text-gray-800 text-sm line-clamp-2 mt-0.5 mb-1">{selected.title}</h3>
+            <div className="text-red-600 font-black text-lg">{formatPrice(selected.price, selected.priceUnit, locale)}</div>
+            <h3 className="font-semibold text-gray-800 text-sm line-clamp-2 mt-0.5 mb-1">{propertyTitle(selected, locale)}</h3>
             <div className="flex items-center gap-1 text-gray-500 text-xs mb-2">
               <MapPin className="w-3 h-3 shrink-0" />
               <span className="truncate">{selected.district}, {selected.city}</span>
@@ -641,12 +646,12 @@ export default function PropertyMap({ properties, focusLat, focusLng, focusId, f
             {(selected.area || selected.bedrooms) && (
               <div className="flex gap-3 text-xs text-gray-500 mb-3">
                 {selected.area    && <span>📐 {selected.area} m²</span>}
-                {selected.bedrooms && <span>🛏 {selected.bedrooms} PN</span>}
+                {selected.bedrooms && <span>🛏 {selected.bedrooms} {t.map.bedroomsAbbr}</span>}
                 {selected.bathrooms && <span>🚿 {selected.bathrooms} WC</span>}
               </div>
             )}
             <Link href={`/bat-dong-san/${selected.id}`} className="block w-full text-center bg-red-600 text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-red-700 transition-colors">
-              Xem chi tiết →
+              {l.detail} →
             </Link>
           </div>
         </div>

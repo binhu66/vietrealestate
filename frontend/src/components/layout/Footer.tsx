@@ -6,6 +6,14 @@ import { ZALO_PHONE, HOTLINE, COMPANY_EMAIL } from "@/lib/config";
 import { COUNTRIES } from "@/lib/countries";
 
 const FOOTER_T = {
+  ko: {
+    forSale: "매매", apartment: "아파트", house: "단독주택", villa: "빌라", land: "토지", commercial: "상업용 부동산",
+    forRent: "임대", aptRent: "아파트 임대", houseRent: "주택 임대", office: "사무실", retail: "상가",
+    explore: "둘러보기", searchMap: "지도 검색", finance: "💰 대출 및 수익률", brokers: "중개인", news: "시장 뉴스",
+    postListing: "매물 등록", postFree: "+ 무료 등록",
+    license: "사업자 등록번호: 0316012345", licenseDate: "2026년 1월 1일 호찌민시 발급",
+    madeIn: "🇻🇳 베트남에서 제작 · Cloudflare 및 Supabase 지원",
+  },
   vi: {
     forSale: "Mua bán", apartment: "Căn hộ chung cư", house: "Nhà riêng", villa: "Biệt thự", land: "Đất nền", commercial: "Bất động sản thương mại",
     forRent: "Cho thuê", aptRent: "Căn hộ cho thuê", houseRent: "Nhà cho thuê", office: "Văn phòng", retail: "Mặt bằng",
@@ -123,7 +131,7 @@ export default function Footer() {
         {/* Markets — SEA expansion roadmap */}
         <div className="border-t border-gray-700 mt-10 pt-6">
           <h4 className="text-white font-semibold mb-3 text-sm">
-            {locale === "zh" ? "我们的市场" : locale === "en" ? "Our Markets" : "Thị trường của chúng tôi"}
+            {locale === "ko" ? "서비스 시장" : locale === "zh" ? "我们的市场" : locale === "en" ? "Our Markets" : "Thị trường của chúng tôi"}
           </h4>
           <div className="flex flex-wrap gap-2 text-xs">
             {COUNTRIES.map((c) => (
@@ -139,11 +147,11 @@ export default function Footer() {
                 <span>{c.name[locale]}</span>
                 {c.live ? (
                   <span className="text-[10px] uppercase tracking-wide bg-green-500 text-white px-1.5 py-0.5 rounded-full font-bold">
-                    {locale === "zh" ? "运营中" : locale === "en" ? "Live" : "Đang hoạt động"}
+                    {locale === "ko" ? "운영 중" : locale === "zh" ? "运营中" : locale === "en" ? "Live" : "Đang hoạt động"}
                   </span>
                 ) : (
                   <span className="text-[10px] uppercase tracking-wide bg-gray-700 text-gray-300 px-1.5 py-0.5 rounded-full">
-                    {locale === "zh" ? "敬请期待" : locale === "en" ? "Soon" : "Sắp ra mắt"}
+                    {locale === "ko" ? "예정" : locale === "zh" ? "敬请期待" : locale === "en" ? "Soon" : "Sắp ra mắt"}
                   </span>
                 )}
               </span>

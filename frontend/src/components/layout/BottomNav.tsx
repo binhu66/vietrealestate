@@ -5,11 +5,11 @@ import { Home, Search, MapPin, PlusCircle, User } from "lucide-react";
 import { useLocale } from "@/lib/locale";
 
 const NAV = [
-  { href: "/",            icon: Home,       label: { vi: "Trang chủ", en: "Home",   zh: "首页" } },
-  { href: "/bat-dong-san",icon: Search,     label: { vi: "Tìm kiếm",  en: "Search", zh: "搜索" } },
-  { href: "/dang-tin",    icon: PlusCircle, label: { vi: "Đăng tin",  en: "Post",   zh: "发布" }, accent: true },
-  { href: "/ban-do",      icon: MapPin,     label: { vi: "Bản đồ",    en: "Map",    zh: "地图" } },
-  { href: "/tai-khoan",   icon: User,       label: { vi: "Tài khoản", en: "Account",zh: "账号" } },
+  { href: "/",            icon: Home,       label: { vi: "Trang chủ", en: "Home",   zh: "首页", ko: "홈" } },
+  { href: "/bat-dong-san",icon: Search,     label: { vi: "Tìm kiếm",  en: "Search", zh: "搜索", ko: "검색" } },
+  { href: "/dang-tin",    icon: PlusCircle, label: { vi: "Đăng tin",  en: "Post",   zh: "发布", ko: "등록" }, accent: true },
+  { href: "/ban-do",      icon: MapPin,     label: { vi: "Bản đồ",    en: "Map",    zh: "地图", ko: "지도" } },
+  { href: "/tai-khoan",   icon: User,       label: { vi: "Tài khoản", en: "Account",zh: "账号", ko: "계정" } },
 ];
 
 export default function BottomNav() {

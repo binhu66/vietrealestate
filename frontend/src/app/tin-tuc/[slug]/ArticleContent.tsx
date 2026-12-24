@@ -49,6 +49,7 @@ export default function ArticleContent({ article, related }: { article: Article;
     vi: { back: "← Tin tức", relatedTitle: "Bài viết liên quan", readMore: "Đọc thêm →", minRead: "phút đọc" },
     en: { back: "← News",    relatedTitle: "Related Articles",    readMore: "Read more →",  minRead: "min read" },
     zh: { back: "← 新闻",     relatedTitle: "相关文章",             readMore: "阅读更多 →",   minRead: "分钟" },
+    ko: { back: "← 뉴스", relatedTitle: "관련 기사", readMore: "더 읽기 →", minRead: "분" },
   }[locale] ?? { back: "← Tin tức", relatedTitle: "Bài viết liên quan", readMore: "Đọc thêm →", minRead: "phút đọc" };
 
   return (
